@@ -1,0 +1,1977 @@
+<!DOCTYPE html>
+<html lang="ko" data-theme="light">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="light dark">
+<meta name="theme-color" content="#6D4AFF">
+<meta name="description" content="12/7 (월) 5교시 1학년부 협의회 간식 선택 · 라파리나 베이글 1인 택2">
+<title>1학년부 협의회 간식선택</title>
+<script>
+(function () {
+  try {
+    var saved = localStorage.getItem('g1-snack-theme');
+    if (saved === 'light' || saved === 'dark') { document.documentElement.dataset.theme = saved; return; }
+  } catch (e) {}
+  if (window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches) {
+    document.documentElement.dataset.theme = 'dark';
+  }
+})();
+</script>
+<style>
+  :root {
+    --bg: #f5f2fd;
+    --bg-glow: #eae2ff;
+    --card: #ffffff;
+    --card-2: #faf8ff;
+    --border: #e7e2f3;
+    --border-strong: #d7d0ea;
+    --text: #1a1630;
+    --text-2: #4a4463;
+    --muted: #7c7693;
+    --accent: #6D4AFF;
+    --accent-2: #8f6bff;
+    --accent-soft: #efeaff;
+    --accent-line: #ddd2ff;
+    --header-bg: rgba(255, 255, 255, 0.82);
+    --chip-b: #efeaff;
+    --chip-b-text: #5b3ce0;
+    --chip-c: #e8f1ff;
+    --chip-c-text: #2f6fd0;
+    --green: #12b981;
+    --amber: #e29a2e;
+    --sky: #3b82f6;
+    --shadow: 0 1px 2px rgba(38, 20, 90, 0.04), 0 10px 26px -16px rgba(38, 20, 90, 0.28);
+    --radius: 16px;
+  }
+
+  [data-theme="dark"] {
+    --bg: #0f0d16;
+    --bg-glow: #1d1733;
+    --card: #1b1826;
+    --card-2: #211d2f;
+    --border: #2e2b3d;
+    --border-strong: #403b57;
+    --text: #f2eefc;
+    --text-2: #cfc9e0;
+    --muted: #9891ac;
+    --accent: #7c5cff;
+    --accent-2: #a48dff;
+    --accent-soft: #2a2342;
+    --accent-line: #3d3560;
+    --header-bg: rgba(15, 13, 22, 0.84);
+    --chip-b: #2c2544;
+    --chip-b-text: #b9a5ff;
+    --chip-c: #1d2b45;
+    --chip-c-text: #8cb6ff;
+    --green: #34d399;
+    --amber: #f0b454;
+    --sky: #7aa8ff;
+    --shadow: 0 1px 2px rgba(0, 0, 0, 0.3), 0 12px 30px -20px #000;
+  }
+
+  * { box-sizing: border-box; }
+
+  html, body { margin: 0; padding: 0; }
+
+  body {
+    min-height: 100vh;
+    background:
+      radial-gradient(1100px 460px at 50% -190px, var(--bg-glow), transparent 72%),
+      var(--bg);
+    color: var(--text);
+    font-family: "Pretendard", -apple-system, BlinkMacSystemFont, "Apple SD Gothic Neo",
+      "Malgun Gothic", "Noto Sans KR", "Segoe UI", Roboto, sans-serif;
+    font-size: 15px;
+    line-height: 1.5;
+    -webkit-font-smoothing: antialiased;
+    -webkit-text-size-adjust: 100%;
+  }
+
+  h1, h2, h3, p { margin: 0; }
+  button { font-family: inherit; }
+
+  .wrap {
+    width: 100%;
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 0 20px;
+  }
+
+  /* ---------- 상단 헤더 ---------- */
+  .topbar {
+    position: sticky;
+    top: 0;
+    z-index: 30;
+    background: var(--header-bg);
+    -webkit-backdrop-filter: saturate(160%) blur(14px);
+    backdrop-filter: saturate(160%) blur(14px);
+    border-bottom: 1px solid var(--border);
+  }
+
+  .topbar-inner {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 14px;
+    padding-top: 14px;
+    padding-bottom: 14px;
+  }
+
+  .brand {
+    display: flex;
+    align-items: center;
+    gap: 13px;
+    min-width: 0;
+  }
+
+  .brand-badge {
+    flex: none;
+    width: 44px;
+    height: 44px;
+    border-radius: 13px;
+    display: grid;
+    place-items: center;
+    font-size: 21px;
+    line-height: 1;
+    background: linear-gradient(150deg, var(--accent-soft), var(--card));
+    border: 1px solid var(--accent-line);
+    box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.5);
+  }
+
+  [data-theme="dark"] .brand-badge { box-shadow: none; }
+
+  .brand-text { min-width: 0; }
+
+  .brand-text h1 {
+    font-size: 19px;
+    font-weight: 800;
+    letter-spacing: -0.02em;
+    line-height: 1.25;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+  }
+
+  .brand-sub {
+    display: flex;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 6px;
+    margin-top: 3px;
+    font-size: 12.5px;
+    color: var(--muted);
+    font-weight: 500;
+  }
+
+  .brand-sub .sep { opacity: 0.5; }
+
+  @media (max-width: 900px) {
+    .hide-sm { display: none; }
+  }
+
+  .live-dot {
+    width: 6px;
+    height: 6px;
+    border-radius: 50%;
+    background: var(--green);
+    box-shadow: 0 0 0 3px rgba(18, 185, 129, 0.16);
+    flex: none;
+  }
+
+  .icon-btn {
+    flex: none;
+    display: inline-flex;
+    align-items: center;
+    gap: 7px;
+    padding: 9px 14px;
+    border-radius: 11px;
+    border: 1px solid var(--border-strong);
+    background: var(--card);
+    color: var(--text-2);
+    font-size: 13px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: border-color 0.16s, color 0.16s, transform 0.16s;
+  }
+
+  .icon-btn:hover { border-color: var(--accent); color: var(--accent); }
+  .icon-btn:active { transform: scale(0.97); }
+  .icon-btn .ico { font-size: 15px; line-height: 1; }
+
+  /* ---------- 본문 ---------- */
+  main.wrap { padding-top: 22px; padding-bottom: 40px; }
+
+  .card {
+    background: var(--card);
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    box-shadow: var(--shadow);
+    padding: 20px;
+  }
+
+  /* 안내 카드 */
+  .notice {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(190px, 1fr));
+    gap: 14px 10px;
+    background: linear-gradient(135deg, var(--accent-soft), var(--card) 88%);
+    border-color: var(--accent-line);
+  }
+
+  .notice-item {
+    display: flex;
+    align-items: center;
+    gap: 11px;
+    min-width: 0;
+  }
+
+  .notice-ico {
+    flex: none;
+    width: 36px;
+    height: 36px;
+    border-radius: 11px;
+    display: grid;
+    place-items: center;
+    font-size: 16px;
+    background: var(--card);
+    border: 1px solid var(--accent-line);
+  }
+
+  [data-theme="dark"] .notice-ico { background: rgba(255, 255, 255, 0.04); }
+
+  .notice-label {
+    font-size: 11.5px;
+    font-weight: 600;
+    color: var(--muted);
+    letter-spacing: 0.01em;
+  }
+
+  .notice-value {
+    font-size: 14.5px;
+    font-weight: 700;
+    color: var(--text);
+    letter-spacing: -0.01em;
+  }
+
+  /* KPI */
+  .kpi-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+    gap: 12px;
+    margin-top: 14px;
+  }
+
+  .kpi {
+    position: relative;
+    overflow: hidden;
+    background: var(--card);
+    border: 1px solid var(--border);
+    border-radius: 14px;
+    box-shadow: var(--shadow);
+    padding: 15px 16px 13px 18px;
+  }
+
+  .kpi::before {
+    content: "";
+    position: absolute;
+    left: 0;
+    top: 14px;
+    bottom: 14px;
+    width: 3px;
+    border-radius: 0 3px 3px 0;
+    background: var(--c, var(--accent));
+    opacity: 0.85;
+  }
+
+  .kpi-head {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    font-size: 12.5px;
+    font-weight: 600;
+    color: var(--text-2);
+  }
+
+  .kpi-dot {
+    width: 7px;
+    height: 7px;
+    border-radius: 50%;
+    background: var(--c, var(--accent));
+    flex: none;
+  }
+
+  .kpi-value {
+    margin-top: 7px;
+    font-size: 27px;
+    font-weight: 800;
+    letter-spacing: -0.03em;
+    line-height: 1.15;
+    word-break: keep-all;
+    overflow-wrap: anywhere;
+  }
+
+  .kpi-value.small { font-size: 19px; letter-spacing: -0.02em; }
+
+  .kpi-value .unit {
+    font-size: 13px;
+    font-weight: 700;
+    color: var(--muted);
+    margin-left: 3px;
+    letter-spacing: 0;
+  }
+
+  .kpi-sub {
+    margin-top: 2px;
+    font-size: 12px;
+    color: var(--muted);
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+  }
+
+  /* ---------- 섹션 헤더 ---------- */
+  .card-head {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    flex-wrap: wrap;
+    margin-bottom: 16px;
+  }
+
+  .card-head h2 {
+    font-size: 17px;
+    font-weight: 800;
+    letter-spacing: -0.02em;
+  }
+
+  .count-badge {
+    display: inline-flex;
+    align-items: center;
+    padding: 3px 10px;
+    border-radius: 999px;
+    background: var(--accent-soft);
+    color: var(--accent);
+    font-size: 12px;
+    font-weight: 700;
+  }
+
+  .head-note {
+    margin-left: auto;
+    font-size: 12.5px;
+    color: var(--muted);
+  }
+
+  /* ---------- 입력 폼 ---------- */
+  .form-card { margin-top: 14px; }
+
+  .field-label {
+    display: block;
+    font-size: 12.5px;
+    font-weight: 700;
+    color: var(--text-2);
+    margin-bottom: 7px;
+  }
+
+  .field-wrap { position: relative; }
+
+  .text-input {
+    width: 100%;
+    padding: 13px 15px 13px 42px;
+    border-radius: 12px;
+    border: 1.5px solid var(--border-strong);
+    background: var(--card-2);
+    color: var(--text);
+    font-size: 16px; /* iOS 자동 확대 방지 */
+    font-weight: 600;
+    font-family: inherit;
+    transition: border-color 0.16s, box-shadow 0.16s, background 0.16s;
+  }
+
+  .text-input::placeholder { color: var(--muted); font-weight: 500; }
+
+  .text-input:focus {
+    outline: none;
+    border-color: var(--accent);
+    background: var(--card);
+    box-shadow: 0 0 0 4px rgba(109, 74, 255, 0.12);
+  }
+
+  .field-wrap .field-ico {
+    position: absolute;
+    left: 14px;
+    top: 50%;
+    transform: translateY(-50%);
+    font-size: 15px;
+    opacity: 0.75;
+    pointer-events: none;
+  }
+
+  .step { margin-top: 20px; }
+
+  .step-head {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    margin-bottom: 10px;
+    flex-wrap: wrap;
+  }
+
+  .step-no {
+    flex: none;
+    width: 21px;
+    height: 21px;
+    border-radius: 7px;
+    display: grid;
+    place-items: center;
+    background: var(--accent);
+    color: #fff;
+    font-size: 11.5px;
+    font-weight: 800;
+  }
+
+  .step-head h3 {
+    font-size: 14.5px;
+    font-weight: 800;
+    letter-spacing: -0.01em;
+  }
+
+  .step-note {
+    font-size: 12px;
+    color: var(--muted);
+    font-weight: 500;
+  }
+
+  .opt-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(168px, 1fr));
+    gap: 9px;
+  }
+
+  .opt {
+    position: relative;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    width: 100%;
+    padding: 11px 12px;
+    border-radius: 13px;
+    border: 1.5px solid var(--border);
+    background: var(--card-2);
+    color: var(--text);
+    font-size: 14.5px;
+    font-weight: 600;
+    text-align: left;
+    cursor: pointer;
+    transition: border-color 0.16s, background 0.16s, transform 0.16s, box-shadow 0.16s;
+  }
+
+  .opt:hover { border-color: var(--border-strong); }
+  .opt:active { transform: scale(0.985); }
+
+  .opt .emoji {
+    flex: none;
+    width: 32px;
+    height: 32px;
+    border-radius: 10px;
+    display: grid;
+    place-items: center;
+    font-size: 15px;
+    background: var(--card);
+    border: 1px solid var(--border);
+  }
+
+  .opt .name {
+    flex: 1;
+    min-width: 0;
+    line-height: 1.25;
+    letter-spacing: -0.01em;
+    overflow-wrap: anywhere;
+  }
+
+  .opt .tick {
+    flex: none;
+    width: 20px;
+    height: 20px;
+    border-radius: 50%;
+    border: 1.5px solid var(--border-strong);
+    display: grid;
+    place-items: center;
+    font-size: 11px;
+    font-weight: 900;
+    color: transparent;
+    transition: background 0.16s, border-color 0.16s, color 0.16s;
+  }
+
+  .opt[aria-pressed="true"] {
+    border-color: var(--accent);
+    background: var(--accent-soft);
+    box-shadow: 0 0 0 3px rgba(109, 74, 255, 0.13);
+  }
+
+  .opt[aria-pressed="true"] .emoji {
+    background: var(--card);
+    border-color: var(--accent-line);
+  }
+
+  .opt[aria-pressed="true"] .tick {
+    background: var(--accent);
+    border-color: var(--accent);
+    color: #fff;
+  }
+
+  /* 미리보기 */
+  .preview {
+    margin-top: 20px;
+    padding: 13px 15px;
+    border-radius: 13px;
+    border: 1px dashed var(--accent-line);
+    background: var(--card-2);
+  }
+
+  .preview-head {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    font-size: 11.5px;
+    font-weight: 700;
+    color: var(--muted);
+    letter-spacing: 0.01em;
+  }
+
+  .preview-body {
+    display: flex;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 7px;
+    margin-top: 8px;
+  }
+
+  .pv {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    padding: 6px 11px;
+    border-radius: 9px;
+    font-size: 13.5px;
+    font-weight: 700;
+    background: var(--card);
+    border: 1px solid var(--border);
+    color: var(--text);
+    max-width: 100%;
+  }
+
+  .pv .k { font-size: 11px; font-weight: 600; color: var(--muted); }
+  .pv.empty { color: var(--muted); font-weight: 500; }
+  .pv.filled { border-color: var(--accent); background: var(--accent-soft); color: var(--text); }
+
+  .pv-plus { color: var(--muted); font-weight: 700; font-size: 13px; }
+
+  .form-actions {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    margin-top: 18px;
+    flex-wrap: wrap;
+  }
+
+  .btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 7px;
+    padding: 12px 20px;
+    border-radius: 12px;
+    border: 1px solid transparent;
+    font-size: 14.5px;
+    font-weight: 700;
+    cursor: pointer;
+    transition: transform 0.16s, box-shadow 0.16s, background 0.16s, border-color 0.16s, color 0.16s;
+    -webkit-tap-highlight-color: transparent;
+  }
+
+  .btn:active { transform: scale(0.985); }
+
+  .btn.primary {
+    background: linear-gradient(135deg, var(--accent), var(--accent-2));
+    color: #fff;
+    box-shadow: 0 10px 20px -12px rgba(109, 74, 255, 0.95);
+  }
+
+  .btn.primary:disabled {
+    background: var(--card-2);
+    color: var(--muted);
+    border-color: var(--border);
+    box-shadow: none;
+    cursor: not-allowed;
+    transform: none;
+  }
+
+  .btn.ghost {
+    background: transparent;
+    border-color: var(--border-strong);
+    color: var(--text-2);
+  }
+
+  .btn.ghost:hover { border-color: var(--accent); color: var(--accent); }
+  .btn.ghost:disabled { opacity: 0.5; cursor: not-allowed; }
+
+  .form-hint {
+    font-size: 12.5px;
+    color: var(--muted);
+    flex: 1;
+    min-width: 150px;
+  }
+
+  /* ---------- 취합 현황 ---------- */
+  .result-card { margin-top: 14px; }
+
+  .tally-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+    gap: 12px;
+  }
+
+  .tally-block {
+    padding: 14px 15px;
+    border-radius: 13px;
+    border: 1px solid var(--border);
+    background: var(--card-2);
+  }
+
+  .tally-title {
+    display: flex;
+    align-items: center;
+    gap: 7px;
+    font-size: 13px;
+    font-weight: 800;
+    margin-bottom: 9px;
+  }
+
+  .tally-title .mini {
+    margin-left: auto;
+    font-size: 11.5px;
+    font-weight: 600;
+    color: var(--muted);
+  }
+
+  .tally-title .tag {
+    width: 6px;
+    height: 6px;
+    border-radius: 50%;
+    background: var(--accent);
+  }
+
+  .tally-title .tag.c { background: var(--sky); }
+
+  .tally-list { list-style: none; margin: 0; padding: 0; }
+
+  .trow {
+    display: grid;
+    grid-template-columns: 1fr auto;
+    align-items: center;
+    gap: 9px;
+    padding: 5px 0;
+    font-size: 13.5px;
+  }
+
+  .trow-name {
+    color: var(--text-2);
+    font-weight: 600;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    max-width: 100%;
+  }
+
+  .trow-bar {
+    display: block;
+    height: 5px;
+    border-radius: 3px;
+    background: var(--border);
+    margin-top: 4px;
+    overflow: hidden;
+  }
+
+  .trow-bar i {
+    display: block;
+    height: 100%;
+    border-radius: 3px;
+    background: linear-gradient(90deg, var(--accent), var(--accent-2));
+    transition: width 0.3s ease;
+  }
+
+  .trow-bar.c i { background: linear-gradient(90deg, var(--sky), #7ab8ff); }
+
+  .trow-count {
+    min-width: 26px;
+    text-align: center;
+    padding: 2px 7px;
+    border-radius: 7px;
+    background: var(--card);
+    border: 1px solid var(--border);
+    font-size: 12.5px;
+    font-weight: 800;
+    color: var(--text);
+  }
+
+  .trow-count.zero { color: var(--muted); font-weight: 600; }
+
+  .people-head {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    margin: 20px 0 10px;
+  }
+
+  .people-head h3 { font-size: 14.5px; font-weight: 800; }
+
+  .people-meta { font-size: 12px; color: var(--muted); margin-left: auto; }
+
+  .people-list {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(292px, 1fr));
+    gap: 9px;
+  }
+
+  .person {
+    display: flex;
+    align-items: flex-start;
+    gap: 10px;
+    padding: 11px 11px 11px 13px;
+    border-radius: 13px;
+    border: 1px solid var(--border);
+    background: var(--card-2);
+  }
+
+  .person-no {
+    flex: none;
+    min-width: 21px;
+    height: 21px;
+    padding: 0 5px;
+    border-radius: 7px;
+    display: grid;
+    place-items: center;
+    background: var(--card);
+    border: 1px solid var(--border);
+    color: var(--muted);
+    font-size: 11px;
+    font-weight: 800;
+    margin-top: 1px;
+  }
+
+  .person-main { flex: 1; min-width: 0; }
+
+  .person-top {
+    display: flex;
+    align-items: baseline;
+    gap: 7px;
+    min-width: 0;
+  }
+
+  .person-name {
+    font-size: 14px;
+    font-weight: 800;
+    letter-spacing: -0.01em;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+  }
+
+  .person-time {
+    margin-left: auto;
+    flex: none;
+    font-size: 11px;
+    color: var(--muted);
+    font-variant-numeric: tabular-nums;
+  }
+
+  .person-chips {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 5px;
+    margin-top: 6px;
+  }
+
+  .chip {
+    display: inline-flex;
+    align-items: center;
+    padding: 3px 8px;
+    border-radius: 7px;
+    font-size: 12px;
+    font-weight: 700;
+    letter-spacing: -0.01em;
+    max-width: 100%;
+    overflow-wrap: anywhere;
+  }
+
+  .chip.b { background: var(--chip-b); color: var(--chip-b-text); }
+  .chip.c { background: var(--chip-c); color: var(--chip-c-text); }
+
+  .del {
+    flex: none;
+    width: 26px;
+    height: 26px;
+    border-radius: 8px;
+    border: 1px solid transparent;
+    background: transparent;
+    color: var(--muted);
+    font-size: 12px;
+    line-height: 1;
+    cursor: pointer;
+    transition: background 0.16s, color 0.16s, border-color 0.16s;
+  }
+
+  .del:hover {
+    background: rgba(240, 98, 146, 0.12);
+    border-color: rgba(240, 98, 146, 0.35);
+    color: #e2557f;
+  }
+
+  .empty {
+    display: grid;
+    place-items: center;
+    gap: 4px;
+    padding: 26px 14px;
+    border-radius: 13px;
+    border: 1px dashed var(--border-strong);
+    background: var(--card-2);
+    text-align: center;
+  }
+
+  .empty .e-ico { font-size: 22px; opacity: 0.8; }
+  .empty .e-title { font-size: 13.5px; font-weight: 700; color: var(--text-2); }
+  .empty .e-sub { font-size: 12px; color: var(--muted); }
+
+  .result-actions {
+    display: flex;
+    gap: 9px;
+    margin-top: 18px;
+    flex-wrap: wrap;
+  }
+
+  .result-actions .btn { flex: 1 1 160px; }
+
+  /* ---------- 푸터 ---------- */
+  .page-foot {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    flex-wrap: wrap;
+    margin-top: 18px;
+    padding: 0 4px;
+    font-size: 12.5px;
+    color: var(--muted);
+  }
+
+  .foot-status { display: inline-flex; align-items: center; gap: 7px; }
+
+  .foot-dot {
+    width: 7px;
+    height: 7px;
+    border-radius: 50%;
+    background: var(--green);
+    box-shadow: 0 0 0 3px rgba(18, 185, 129, 0.14);
+  }
+
+  .page-foot .build { margin-left: auto; }
+
+  /* ---------- 토스트 ---------- */
+  .toast {
+    position: fixed;
+    left: 50%;
+    bottom: calc(26px + env(safe-area-inset-bottom, 0px));
+    transform: translate(-50%, 16px);
+    padding: 11px 18px;
+    border-radius: 12px;
+    background: #241d3a;
+    color: #fff;
+    font-size: 13.5px;
+    font-weight: 600;
+    box-shadow: 0 14px 30px -12px rgba(0, 0, 0, 0.5);
+    opacity: 0;
+    pointer-events: none;
+    transition: opacity 0.2s, transform 0.2s;
+    z-index: 60;
+    max-width: calc(100vw - 40px);
+    text-align: center;
+  }
+
+  [data-theme="dark"] .toast { background: #efeaff; color: #1a1630; }
+
+  .toast.show { opacity: 1; transform: translate(-50%, 0); }
+
+  /* ---------- 모달 ---------- */
+  .modal-backdrop {
+    position: fixed;
+    inset: 0;
+    z-index: 50;
+    display: grid;
+    place-items: center;
+    padding: 20px;
+    background: rgba(20, 14, 40, 0.5);
+    -webkit-backdrop-filter: blur(3px);
+    backdrop-filter: blur(3px);
+  }
+
+  .modal-backdrop[hidden] { display: none; }
+
+  .modal {
+    width: 100%;
+    max-width: 480px;
+    background: var(--card);
+    border: 1px solid var(--border);
+    border-radius: 18px;
+    padding: 20px;
+    box-shadow: 0 30px 60px -20px rgba(0, 0, 0, 0.5);
+  }
+
+  .modal h3 {
+    font-size: 16.5px;
+    font-weight: 800;
+    letter-spacing: -0.02em;
+  }
+
+  .modal-desc {
+    margin-top: 6px;
+    font-size: 13px;
+    color: var(--muted);
+    line-height: 1.55;
+  }
+
+  .modal-text {
+    width: 100%;
+    margin-top: 12px;
+    height: 260px;
+    resize: vertical;
+    padding: 12px;
+    border-radius: 12px;
+    border: 1px solid var(--border-strong);
+    background: var(--card-2);
+    color: var(--text);
+    font-family: "SFMono-Regular", ui-monospace, "Menlo", "Consolas", monospace;
+    font-size: 12.5px;
+    line-height: 1.65;
+    white-space: pre;
+  }
+
+  .modal-text[hidden] { display: none; }
+
+  .modal-actions {
+    display: flex;
+    justify-content: flex-end;
+    gap: 8px;
+    margin-top: 16px;
+  }
+
+  /* ---------- 동기화 안내 ---------- */
+  .sync-note {
+    display: flex;
+    align-items: flex-start;
+    gap: 8px;
+    margin: 0 0 15px;
+    padding: 10px 12px;
+    border-radius: 11px;
+    border: 1px solid var(--accent-line);
+    background: var(--accent-soft);
+    color: var(--text-2);
+    font-size: 12.5px;
+    line-height: 1.5;
+  }
+
+  .sync-note .ico { flex: none; font-size: 14px; line-height: 1.35; }
+  .sync-note b { color: var(--text); font-weight: 700; }
+
+  .foot-link {
+    color: var(--accent);
+    font-weight: 600;
+    text-decoration: none;
+    border-bottom: 1px solid var(--accent-line);
+  }
+
+  .foot-link:hover { border-bottom-color: var(--accent); }
+
+  .btn.primary.sending { opacity: 0.85; }
+
+  /* ---------- 반응형 ---------- */
+  @media (max-width: 760px) {
+    .wrap { padding: 0 16px; }
+    .brand-text h1 { font-size: 16.5px; }
+    .brand-badge { width: 40px; height: 40px; border-radius: 12px; font-size: 19px; }
+    .brand-sub { font-size: 11.5px; }
+    .card { padding: 16px; border-radius: 15px; }
+    .notice { padding: 15px; gap: 12px 8px; }
+    .notice-value { font-size: 13.5px; }
+    .kpi { padding: 13px 13px 11px 15px; }
+    .kpi-value { font-size: 22px; }
+    .kpi-value.small { font-size: 16px; }
+    .kpi-sub { font-size: 11px; }
+    .opt-grid { grid-template-columns: 1fr 1fr; gap: 8px; }
+    .opt { padding: 10px; gap: 8px; font-size: 13.5px; }
+    .opt .emoji { width: 28px; height: 28px; font-size: 13px; border-radius: 9px; }
+    .opt .tick { width: 18px; height: 18px; font-size: 10px; }
+    .people-list { grid-template-columns: 1fr; }
+    .result-actions .btn { flex: 1 1 100%; }
+    .page-foot .build { margin-left: 0; width: 100%; }
+    .form-card .head-note { display: none; }
+    .result-card .head-note { flex-basis: 100%; margin-left: 0; }
+  }
+
+  @media (max-width: 480px) {
+    /* 긴 선택 2 항목 이름은 한 칸에 하나씩 */
+    #creamGrid { grid-template-columns: 1fr; }
+  }
+
+  @media (max-width: 400px) {
+    .brand-sub .hide-xs { display: none; }
+    .brand-text h1 { white-space: normal; } /* 좁은 화면에서는 제목이 두 줄 */
+    .icon-btn .label { display: none; }
+    .icon-btn { padding: 9px 11px; }
+    .opt { font-size: 13px; padding: 9px 9px; }
+    .opt .emoji { width: 26px; height: 26px; font-size: 12px; }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    * { transition: none !important; animation: none !important; }
+  }
+</style>
+</head>
+<body>
+
+<header class="topbar">
+  <div class="wrap topbar-inner">
+    <div class="brand">
+      <div class="brand-badge" aria-hidden="true">🥯</div>
+      <div class="brand-text">
+        <h1>1학년부 협의회 간식선택</h1>
+        <div class="brand-sub">
+          <span class="live-dot" aria-hidden="true"></span>
+          <span class="hide-sm">12/7 (월) 5교시 · 1층 교무실</span>
+          <span class="sep hide-sm" aria-hidden="true">·</span>
+          <span>라파리나 베이글</span>
+          <span class="sep" aria-hidden="true">·</span>
+          <span>1인 택2 <span class="hide-xs">(선택 1 1개 + 선택 2 1개)</span></span>
+        </div>
+      </div>
+    </div>
+    <button class="icon-btn" id="themeBtn" type="button" aria-label="라이트·다크 모드 전환">
+      <span class="ico" id="themeIcon" aria-hidden="true">🌙</span>
+      <span class="label" id="themeLabel">다크</span>
+    </button>
+  </div>
+</header>
+
+<main class="wrap">
+
+  <!-- 일정 · 장소 안내 -->
+  <section class="card notice" aria-label="협의회 안내">
+    <div class="notice-item">
+      <div class="notice-ico" aria-hidden="true">📅</div>
+      <div>
+        <div class="notice-label">협의회 일정</div>
+        <div class="notice-value">12/7 (월) 5교시</div>
+      </div>
+    </div>
+    <div class="notice-item">
+      <div class="notice-ico" aria-hidden="true">📍</div>
+      <div>
+        <div class="notice-label">장소</div>
+        <div class="notice-value">1층 교무실</div>
+      </div>
+    </div>
+    <div class="notice-item">
+      <div class="notice-ico" aria-hidden="true">🥯</div>
+      <div>
+        <div class="notice-label">간식구입</div>
+        <div class="notice-value">라파리나 베이글</div>
+      </div>
+    </div>
+    <div class="notice-item">
+      <div class="notice-ico" aria-hidden="true">✅</div>
+      <div>
+        <div class="notice-label">선택 규칙</div>
+        <div class="notice-value">1인 택2 · 선택 1 + 선택 2</div>
+      </div>
+    </div>
+  </section>
+
+  <!-- KPI -->
+  <section class="kpi-grid" aria-label="선택 현황 요약">
+    <div class="kpi" style="--c:var(--accent)">
+      <div class="kpi-head"><span class="kpi-dot" aria-hidden="true"></span>참여 인원 (내 화면)</div>
+      <div class="kpi-value" id="kpiPeople">0<span class="unit">명</span></div>
+      <div class="kpi-sub" id="kpiPeopleSub">아직 응답이 없어요</div>
+    </div>
+    <div class="kpi" style="--c:var(--amber)">
+      <div class="kpi-head"><span class="kpi-dot" aria-hidden="true"></span>선택 1 인기 1위</div>
+      <div class="kpi-value small" id="kpiBagel">—</div>
+      <div class="kpi-sub" id="kpiBagelSub">선택 없음</div>
+    </div>
+    <div class="kpi" style="--c:var(--sky)">
+      <div class="kpi-head"><span class="kpi-dot" aria-hidden="true"></span>선택 2 인기 1위</div>
+      <div class="kpi-value small" id="kpiCream">—</div>
+      <div class="kpi-sub" id="kpiCreamSub">선택 없음</div>
+    </div>
+  </section>
+
+  <!-- 선택 입력 -->
+  <section class="card form-card" aria-label="간식 선택">
+    <div class="card-head">
+      <h2>간식 선택하기</h2>
+      <span class="count-badge">1인 택2</span>
+      <span class="head-note">성함 + 선택 1 + 선택 2</span>
+    </div>
+
+    <label class="field-label" for="nameInput">성함</label>
+    <div class="field-wrap">
+      <span class="field-ico" aria-hidden="true">👩‍🏫</span>
+      <input class="text-input" id="nameInput" type="text" placeholder="선생님 성함 입력"
+             maxlength="20" autocomplete="off" enterkeyhint="done" aria-label="선생님 성함">
+    </div>
+
+    <div class="step">
+      <div class="step-head">
+        <span class="step-no">1</span>
+        <h3>선택 1</h3>
+        <span class="step-note">베이글 5종 중 1개</span>
+      </div>
+      <div class="opt-grid" id="bagelGrid" role="group" aria-label="선택 1 항목"></div>
+    </div>
+
+    <div class="step">
+      <div class="step-head">
+        <span class="step-no">2</span>
+        <h3>선택 2</h3>
+        <span class="step-note">3종 중 1개</span>
+      </div>
+      <div class="opt-grid" id="creamGrid" role="group" aria-label="선택 2 항목"></div>
+    </div>
+
+    <div class="preview" aria-live="polite">
+      <div class="preview-head"><span aria-hidden="true">✨</span> 실시간 미리보기</div>
+      <div class="preview-body" id="previewBody">
+        <span class="pv empty" id="pvName"><span class="k">성함</span>—</span>
+        <span class="pv-plus" aria-hidden="true">+</span>
+        <span class="pv empty" id="pvBagel"><span class="k">선택 1</span>—</span>
+        <span class="pv-plus" aria-hidden="true">+</span>
+        <span class="pv empty" id="pvCream"><span class="k">선택 2</span>—</span>
+      </div>
+    </div>
+
+    <div class="form-actions">
+      <button class="btn primary" id="submitBtn" type="button" disabled>선택 완료</button>
+      <span class="form-hint" id="formHint">성함과 두 가지 선택을 모두 고르면 제출돼요</span>
+    </div>
+    <p class="sync-note" style="margin-top:16px;margin-bottom:0">
+      <span class="ico" aria-hidden="true">📮</span>
+      <span><b>선택 완료</b>를 누르면 응답이 <b>구글 폼에 자동 저장</b>되고, 아래 취합 현황에는 이 기기에서 입력한 내역이 바로 보여요.</span>
+    </p>
+  </section>
+
+  <!-- 취합 현황 -->
+  <section class="card result-card" aria-label="취합 현황">
+    <div class="card-head">
+      <h2>취합 현황</h2>
+      <span class="count-badge" id="totalBadge">0명</span>
+      <span class="head-note">같은 이름으로 다시 제출하면 새 응답으로 저장돼요</span>
+    </div>
+
+    <p class="sync-note">
+      <span class="ico" aria-hidden="true">ℹ️</span>
+      <span>이 취합 현황은 <b>이 브라우저에서 입력한 내역 기준</b>이에요. 전체 응답은 구글 폼 응답에 쌓입니다.</span>
+    </p>
+
+    <div class="tally-grid">
+      <div class="tally-block">
+        <div class="tally-title"><span class="tag" aria-hidden="true"></span>선택 1<span class="mini" id="bagelTotal">총 0개</span></div>
+        <ul class="tally-list" id="bagelTally"></ul>
+      </div>
+      <div class="tally-block">
+        <div class="tally-title"><span class="tag c" aria-hidden="true"></span>선택 2<span class="mini" id="creamTotal">총 0개</span></div>
+        <ul class="tally-list" id="creamTally"></ul>
+      </div>
+    </div>
+
+    <div class="people-head">
+      <h3>참여자별 선택</h3>
+      <span class="people-meta" id="peopleMeta">0명</span>
+    </div>
+    <div class="people-list" id="peopleList"></div>
+
+    <div class="result-actions">
+      <button class="btn primary" id="copyBtn" type="button">📋 내 화면 취합 복사</button>
+      <button class="btn ghost" id="resetBtn" type="button">초기화</button>
+    </div>
+  </section>
+
+  <footer class="page-foot">
+    <span class="foot-status">
+      <span class="foot-dot" aria-hidden="true"></span>
+      <span id="saveStatus">응답은 구글 폼에 자동 저장돼요</span>
+    </span>
+    <span class="build">라파리나 베이글 · 1학년부 협의회 · <a class="foot-link" id="directFormLink" href="#" rel="noopener">폼에서 직접 제출</a></span>
+  </footer>
+</main>
+
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+<div class="modal-backdrop" id="modal" hidden>
+  <div class="modal" role="dialog" aria-modal="true" aria-labelledby="modalTitle" aria-describedby="modalDesc">
+    <h3 id="modalTitle">확인</h3>
+    <p class="modal-desc" id="modalDesc"></p>
+    <textarea class="modal-text" id="modalText" readonly hidden aria-label="복사할 내용"></textarea>
+    <div class="modal-actions">
+      <button class="btn ghost" id="modalCancel" type="button">취소</button>
+      <button class="btn primary" id="modalOk" type="button">확인</button>
+    </div>
+  </div>
+</div>
+
+<script>
+(function () {
+  'use strict';
+
+  /* ---------- 데이터 ---------- */
+  var BAGELS = [
+    { id: 'hwadeok', name: '화덕', emoji: '🔥' },
+    { id: 'sogeum', name: '소금', emoji: '🧂' },
+    { id: 'pretzel', name: '프레첼', emoji: '🥨' },
+    { id: 'onion', name: '어니언', emoji: '🧅' },
+    { id: 'olive', name: '올리브베이글', emoji: '🫒' }
+  ];
+
+  var CREAMS = [
+    { id: 'buchu', name: '부추대파크림치즈', emoji: '🌿' },
+    { id: 'myeongran', name: '명란감자', emoji: '🥔' },
+    { id: 'onioncream', name: '어니언크림치즈', emoji: '🧅' }
+  ];
+
+  var TITLE = '1학년부 협의회 간식선택';
+  var EVENT_DATE = '12/7 (월) 5교시';
+  var EVENT_PLACE = '1층 교무실';
+  var SHOP = '라파리나 베이글';
+  var STORE_KEY = 'g1-snack-v1';
+  var THEME_KEY = 'g1-snack-theme';
+
+  /* Google Form (1학년부 협의회 간식선택 · harim0219@gmail.com) */
+  var FORM_POST_URL = 'https://docs.google.com/forms/d/e/1FAIpQLScUQLfVNhreXPXPtUshQRCCGs43CYjixeiWANYq6rlKxFslUg/formResponse';
+  var FORM_VIEW_URL = 'https://docs.google.com/forms/d/e/1FAIpQLScUQLfVNhreXPXPtUshQRCCGs43CYjixeiWANYq6rlKxFslUg/viewform';
+  var ENTRY = {
+    name: 'entry.1861322442',
+    bagel: 'entry.561388650',
+    cream: 'entry.1611888777'
+  };
+
+  var bagelById = {};
+  var creamById = {};
+  BAGELS.forEach(function (b) { bagelById[b.id] = b; });
+  CREAMS.forEach(function (c) { creamById[c.id] = c; });
+
+  var entries = [];
+  var form = { name: '', bagel: null, cream: null };
+  var lastSavedAt = null;
+
+  /* ---------- 유틸 ---------- */
+  function $(id) { return document.getElementById(id); }
+
+  function pad2(n) { return n < 10 ? '0' + n : String(n); }
+
+  function fmtTime(d) {
+    return pad2(d.getHours()) + ':' + pad2(d.getMinutes());
+  }
+
+  function fmtStamp(iso) {
+    var d = new Date(iso);
+    if (isNaN(d.getTime())) return '';
+    return (d.getMonth() + 1) + '/' + d.getDate() + ' ' + fmtTime(d);
+  }
+
+  function newId() {
+    try {
+      if (window.crypto && window.crypto.randomUUID) return window.crypto.randomUUID();
+    } catch (e) {}
+    return 'e' + Date.now() + Math.random().toString(16).slice(2, 8);
+  }
+
+  var toastTimer = null;
+  function toast(msg) {
+    var t = $('toast');
+    t.textContent = msg;
+    t.classList.add('show');
+    if (toastTimer) clearTimeout(toastTimer);
+    toastTimer = setTimeout(function () { t.classList.remove('show'); }, 2300);
+  }
+
+  /* ---------- 저장 ---------- */
+  function load() {
+    var raw = null;
+    try { raw = localStorage.getItem(STORE_KEY); } catch (e) { raw = null; }
+    if (!raw) return;
+    try {
+      var data = JSON.parse(raw);
+      if (!data || !Array.isArray(data.entries)) return;
+      entries = data.entries.filter(function (e) {
+        return e && typeof e.name === 'string' && e.name.trim() &&
+          bagelById[e.bagel] && creamById[e.cream];
+      }).map(function (e) {
+        return {
+          id: e.id || newId(),
+          name: e.name.trim(),
+          bagel: e.bagel,
+          cream: e.cream,
+          at: e.at || new Date().toISOString()
+        };
+      });
+      if (data.savedAt) lastSavedAt = data.savedAt;
+    } catch (e) {
+      entries = [];
+    }
+  }
+
+  function save() {
+    lastSavedAt = new Date().toISOString();
+    var ok = true;
+    try {
+      localStorage.setItem(STORE_KEY, JSON.stringify({ entries: entries, savedAt: lastSavedAt }));
+    } catch (e) {
+      ok = false;
+    }
+    renderSaveStatus(ok);
+    return ok;
+  }
+
+  function renderSaveStatus(ok) {
+    var el = $('saveStatus');
+    if (!el) return;
+    if (ok === false) {
+      el.textContent = '화면 기록에 실패했어요 · 결과를 복사해 두세요';
+      return;
+    }
+    if (!lastSavedAt) {
+      el.textContent = '응답은 구글 폼에 자동 저장돼요';
+      return;
+    }
+    var d = new Date(lastSavedAt);
+    el.textContent = '이 기기 기록 · 마지막 제출 ' + (isNaN(d.getTime()) ? '' : fmtTime(d));
+  }
+
+  /* ---------- 옵션 렌더 ---------- */
+  function optionButton(item, kind) {
+    var btn = document.createElement('button');
+    btn.type = 'button';
+    btn.className = 'opt';
+    btn.setAttribute('aria-pressed', 'false');
+    btn.dataset.id = item.id;
+    btn.dataset.kind = kind;
+    btn.innerHTML =
+      '<span class="emoji" aria-hidden="true">' + item.emoji + '</span>' +
+      '<span class="name"></span>' +
+      '<span class="tick" aria-hidden="true">✓</span>';
+    btn.querySelector('.name').textContent = item.name;
+    btn.addEventListener('click', function () {
+      if (form[kind] === item.id) {
+        form[kind] = null;
+      } else {
+        form[kind] = item.id;
+      }
+      syncOptionStates();
+      renderPreview();
+      updateSubmitState();
+    });
+    return btn;
+  }
+
+  function buildOptions() {
+    var bg = $('bagelGrid');
+    var cg = $('creamGrid');
+    BAGELS.forEach(function (b) { bg.appendChild(optionButton(b, 'bagel')); });
+    CREAMS.forEach(function (c) { cg.appendChild(optionButton(c, 'cream')); });
+    syncOptionStates();
+  }
+
+  function syncOptionStates() {
+    var nodes = document.querySelectorAll('.opt');
+    for (var i = 0; i < nodes.length; i++) {
+      var n = nodes[i];
+      var selected = form[n.dataset.kind] === n.dataset.id;
+      n.setAttribute('aria-pressed', selected ? 'true' : 'false');
+    }
+  }
+
+  /* ---------- 미리보기 / 버튼 상태 ---------- */
+  function setPv(el, label, value) {
+    el.innerHTML = '';
+    var k = document.createElement('span');
+    k.className = 'k';
+    k.textContent = label;
+    el.appendChild(k);
+    el.appendChild(document.createTextNode(value || '—'));
+    el.classList.toggle('empty', !value);
+    el.classList.toggle('filled', !!value);
+  }
+
+  function renderPreview() {
+    setPv($('pvName'), '성함', form.name.trim());
+    setPv($('pvBagel'), '선택 1', form.bagel ? bagelById[form.bagel].name : '');
+    setPv($('pvCream'), '선택 2', form.cream ? creamById[form.cream].name : '');
+  }
+
+  function updateSubmitState() {
+    var name = form.name.trim();
+    var btn = $('submitBtn');
+    var hint = $('formHint');
+    var ready = !!name && !!form.bagel && !!form.cream;
+    btn.disabled = !ready;
+
+    if (ready) {
+      var dup = entries.some(function (e) { return e.name === name; });
+      hint.textContent = dup
+        ? '같은 이름의 화면 기록이 있어요 · 제출하면 새 응답으로 저장돼요'
+        : '준비됐어요 · ' + name + ' 선생님';
+    } else if (!name && !form.bagel && !form.cream) {
+      hint.textContent = '성함과 두 가지 선택을 모두 고르면 제출돼요';
+    } else if (!name) {
+      hint.textContent = '성함을 입력해 주세요';
+    } else if (!form.bagel) {
+      hint.textContent = '선택 1에서 1개를 골라 주세요';
+    } else {
+      hint.textContent = '선택 2에서 1개를 골라 주세요';
+    }
+  }
+
+  /* ---------- 집계 ---------- */
+  function countFor(kind, id) {
+    var n = 0;
+    for (var i = 0; i < entries.length; i++) {
+      if (entries[i][kind] === id) n++;
+    }
+    return n;
+  }
+
+  function topOf(kind, list) {
+    var best = 0;
+    var names = [];
+    list.forEach(function (item) {
+      var n = countFor(kind, item.id);
+      if (n > best) { best = n; names = [item.name]; }
+      else if (n === best && n > 0) { names.push(item.name); }
+    });
+    if (best === 0) return { value: '—', sub: '선택 없음', count: 0 };
+    return {
+      value: names.length > 1 ? names[0] + ' 외 ' + (names.length - 1) : names[0],
+      sub: names.length > 1 ? best + '명 동률' : best + '명 선택',
+      count: best
+    };
+  }
+
+  function renderStats() {
+    var total = entries.length;
+    $('totalBadge').textContent = total + '명';
+    $('peopleMeta').textContent = total + '명';
+
+    $('kpiPeople').innerHTML = total + '<span class="unit">명</span>';
+    $('kpiPeopleSub').textContent = total === 0
+      ? '아직 응답이 없어요'
+      : '선택 1 ' + total + '개 · 선택 2 ' + total + '개';
+
+    var tb = topOf('bagel', BAGELS);
+    var tc = topOf('cream', CREAMS);
+    $('kpiBagel').textContent = tb.value;
+    $('kpiBagelSub').textContent = tb.sub;
+    $('kpiCream').textContent = tc.value;
+    $('kpiCreamSub').textContent = tc.sub;
+
+    renderTally('bagel', BAGELS, $('bagelTally'), '');
+    renderTally('cream', CREAMS, $('creamTally'), ' c');
+    $('bagelTotal').textContent = '총 ' + total + '개';
+    $('creamTotal').textContent = '총 ' + total + '개';
+  }
+
+  function renderTally(kind, list, ul, cls) {
+    ul.innerHTML = '';
+    var max = 0;
+    list.forEach(function (item) { max = Math.max(max, countFor(kind, item.id)); });
+
+    list.forEach(function (item) {
+      var n = countFor(kind, item.id);
+      var li = document.createElement('li');
+      li.className = 'trow';
+
+      var main = document.createElement('div');
+      var nameEl = document.createElement('div');
+      nameEl.className = 'trow-name';
+      nameEl.textContent = item.name;
+
+      var bar = document.createElement('span');
+      bar.className = 'trow-bar' + cls;
+      var fill = document.createElement('i');
+      var pct = max > 0 ? Math.round((n / max) * 100) : 0;
+      fill.style.width = (n > 0 ? Math.max(pct, 8) : 0) + '%';
+      bar.appendChild(fill);
+
+      main.appendChild(nameEl);
+      main.appendChild(bar);
+
+      var cnt = document.createElement('span');
+      cnt.className = 'trow-count' + (n === 0 ? ' zero' : '');
+      cnt.textContent = String(n);
+
+      li.appendChild(main);
+      li.appendChild(cnt);
+      ul.appendChild(li);
+    });
+  }
+
+  function renderPeople() {
+    var box = $('peopleList');
+    box.innerHTML = '';
+
+    if (entries.length === 0) {
+      var empty = document.createElement('div');
+      empty.className = 'empty';
+      empty.style.gridColumn = '1 / -1';
+      empty.innerHTML =
+        '<div class="e-ico" aria-hidden="true">🥯</div>' +
+        '<div class="e-title">아직 응답이 없어요</div>' +
+        '<div class="e-sub">첫 번째 선택을 남겨 주세요</div>';
+      box.appendChild(empty);
+      return;
+    }
+
+    var order = entries.map(function (e, i) { return { e: e, no: i + 1 }; });
+    order.reverse();
+
+    order.forEach(function (row) {
+      var e = row.e;
+      var el = document.createElement('div');
+      el.className = 'person';
+
+      var no = document.createElement('span');
+      no.className = 'person-no';
+      no.textContent = String(row.no);
+      no.setAttribute('aria-hidden', 'true');
+
+      var main = document.createElement('div');
+      main.className = 'person-main';
+
+      var top = document.createElement('div');
+      top.className = 'person-top';
+      var nm = document.createElement('span');
+      nm.className = 'person-name';
+      nm.textContent = e.name;
+      var tm = document.createElement('span');
+      tm.className = 'person-time';
+      tm.textContent = fmtStamp(e.at);
+      top.appendChild(nm);
+      top.appendChild(tm);
+
+      var chips = document.createElement('div');
+      chips.className = 'person-chips';
+      var cb = document.createElement('span');
+      cb.className = 'chip b';
+      cb.textContent = bagelById[e.bagel] ? bagelById[e.bagel].name : e.bagel;
+      var cc = document.createElement('span');
+      cc.className = 'chip c';
+      cc.textContent = creamById[e.cream] ? creamById[e.cream].name : e.cream;
+      chips.appendChild(cb);
+      chips.appendChild(cc);
+
+      main.appendChild(top);
+      main.appendChild(chips);
+
+      var del = document.createElement('button');
+      del.type = 'button';
+      del.className = 'del';
+      del.setAttribute('aria-label', e.name + ' 화면 기록 삭제');
+      del.title = '이 화면에서만 삭제';
+      del.textContent = '✕';
+      del.addEventListener('click', function () {
+        entries = entries.filter(function (x) { return x.id !== e.id; });
+        save();
+        renderAll();
+        toast(e.name + ' 화면 기록만 지웠어요');
+      });
+
+      el.appendChild(no);
+      el.appendChild(main);
+      el.appendChild(del);
+      box.appendChild(el);
+    });
+  }
+
+  function renderAll() {
+    renderStats();
+    renderPeople();
+    updateSubmitState();
+  }
+
+  /* ---------- 제출 ---------- */
+  var sending = false;
+
+  function buildFormBody(sendName, bagelName, creamName) {
+    var body = new URLSearchParams();
+    body.append(ENTRY.name, sendName);
+    body.append(ENTRY.bagel, bagelName);
+    body.append(ENTRY.cream, creamName);
+    return body;
+  }
+
+  /* fetch가 막힌 환경을 위한 보조 경로: 숨은 form + iframe 전송 */
+  function sendViaHiddenForm(pairs) {
+    return new Promise(function (resolve) {
+      var frameName = 'g1snack-' + Date.now() + '-' + Math.random().toString(16).slice(2, 6);
+      var iframe = document.createElement('iframe');
+      iframe.name = frameName;
+      iframe.title = 'form-target';
+      iframe.setAttribute('aria-hidden', 'true');
+      iframe.tabIndex = -1;
+      iframe.style.cssText = 'position:absolute;width:1px;height:1px;left:-9999px;top:-9999px;border:0;opacity:0;';
+      document.body.appendChild(iframe);
+
+      var f = document.createElement('form');
+      f.action = FORM_POST_URL;
+      f.method = 'POST';
+      f.target = frameName;
+      f.style.display = 'none';
+      pairs.forEach(function (p) {
+        var input = document.createElement('input');
+        input.type = 'hidden';
+        input.name = p[0];
+        input.value = p[1];
+        f.appendChild(input);
+      });
+      document.body.appendChild(f);
+
+      var settled = false;
+      function finish(ok) {
+        if (settled) return;
+        settled = true;
+        clearTimeout(timer);
+        try { document.body.removeChild(f); } catch (e) {}
+        setTimeout(function () { try { document.body.removeChild(iframe); } catch (e) {} }, 1500);
+        resolve(ok);
+      }
+
+      var timer = setTimeout(function () { finish(false); }, 12000);
+      iframe.addEventListener('load', function () { finish(true); });
+
+      try {
+        f.submit();
+      } catch (e) {
+        finish(false);
+      }
+    });
+  }
+
+  function sendToGoogleForm(sendName, bagelName, creamName) {
+    var body = buildFormBody(sendName, bagelName, creamName);
+
+    if (typeof window.fetch === 'function') {
+      return window.fetch(FORM_POST_URL, {
+        method: 'POST',
+        mode: 'no-cors',
+        credentials: 'omit',
+        keepalive: true,
+        body: body
+      }).then(function () {
+        return true;
+      }).catch(function () {
+        return sendViaHiddenForm([
+          [ENTRY.name, sendName],
+          [ENTRY.bagel, bagelName],
+          [ENTRY.cream, creamName]
+        ]);
+      });
+    }
+
+    return sendViaHiddenForm([
+      [ENTRY.name, sendName],
+      [ENTRY.bagel, bagelName],
+      [ENTRY.cream, creamName]
+    ]);
+  }
+
+  function setSending(on) {
+    sending = on;
+    var btn = $('submitBtn');
+    if (on) {
+      btn.disabled = true;
+      btn.classList.add('sending');
+      btn.textContent = '전송 중…';
+    } else {
+      btn.classList.remove('sending');
+      btn.textContent = '선택 완료';
+      updateSubmitState();
+    }
+  }
+
+  function resetForm() {
+    form = { name: '', bagel: null, cream: null };
+    $('nameInput').value = '';
+    syncOptionStates();
+    renderPreview();
+    updateSubmitState();
+    // 데스크톱에서는 다음 선생님 성함을 바로 입력할 수 있게 포커스 유지
+    if (window.matchMedia && window.matchMedia('(hover: hover) and (pointer: fine)').matches) {
+      $('nameInput').focus();
+    } else {
+      $('nameInput').blur();
+    }
+  }
+
+  function submit() {
+    if (sending) return;
+
+    var name = form.name.trim().replace(/\s+/g, ' ');
+    if (!name) { $('nameInput').focus(); updateSubmitState(); return; }
+    if (!form.bagel || !form.cream) { updateSubmitState(); return; }
+
+    var bagelId = form.bagel;
+    var creamId = form.cream;
+    var bagelName = bagelById[bagelId].name;
+    var creamName = creamById[creamId].name;
+
+    setSending(true);
+
+    sendToGoogleForm(name, bagelName, creamName).then(function (ok) {
+      /* 내 기기 기록 */
+      var existing = null;
+      for (var i = 0; i < entries.length; i++) {
+        if (entries[i].name === name) { existing = entries[i]; break; }
+      }
+      var now = new Date().toISOString();
+      if (existing) {
+        existing.bagel = bagelId;
+        existing.cream = creamId;
+        existing.at = now;
+      } else {
+        entries.push({ id: newId(), name: name, bagel: bagelId, cream: creamId, at: now });
+      }
+      save();
+      renderAll();
+
+      if (ok) {
+        toast('제출이 완료되었어요! ' + name + ' · ' + bagelName + ' + ' + creamName);
+      } else {
+        toast('이 화면에는 기록했어요 · 폼 전송을 확인하지 못했어요');
+      }
+
+      resetForm();
+      setSending(false);
+    });
+  }
+
+  /* ---------- 복사 ---------- */
+  function buildCopyText() {
+    var total = entries.length;
+    var lines = [];
+    lines.push('🥯 ' + TITLE);
+    lines.push('');
+    lines.push('📅 일정 : ' + EVENT_DATE);
+    lines.push('📍 장소 : ' + EVENT_PLACE);
+    lines.push('🛒 간식 : ' + SHOP + ' (1인 택2)');
+    lines.push('');
+    lines.push('━━━━━━━━━━━━━━');
+    lines.push('');
+    lines.push('▪ 선택 1  (총 ' + total + '개)');
+    BAGELS.forEach(function (b) {
+      lines.push('· ' + b.name + ' ' + countFor('bagel', b.id));
+    });
+    lines.push('');
+    lines.push('▪ 선택 2  (총 ' + total + '개)');
+    CREAMS.forEach(function (c) {
+      lines.push('· ' + c.name + ' ' + countFor('cream', c.id));
+    });
+    lines.push('');
+    lines.push('━━━━━━━━━━━━━━');
+    lines.push('');
+
+    if (total === 0) {
+      lines.push('▪ 참여자 0명 · 아직 선택한 선생님이 없어요.');
+    } else {
+      lines.push('▪ 참여자 ' + total + '명');
+      entries.forEach(function (e, i) {
+        var bn = bagelById[e.bagel] ? bagelById[e.bagel].name : e.bagel;
+        var cn = creamById[e.cream] ? creamById[e.cream].name : e.cream;
+        lines.push((i + 1) + '. ' + e.name + ' — ' + bn + ' + ' + cn);
+      });
+    }
+
+    lines.push('');
+    lines.push('▪ 내 화면 기록 기준 · 전체 응답은 구글 폼에 저장');
+    lines.push('▪ 작성 ' + fmtStamp(new Date().toISOString()));
+    return lines.join('\n');
+  }
+
+  function fallbackCopy(text) {
+    try {
+      var ta = document.createElement('textarea');
+      ta.value = text;
+      ta.setAttribute('readonly', '');
+      ta.style.position = 'fixed';
+      ta.style.top = '-1000px';
+      ta.style.opacity = '0';
+      document.body.appendChild(ta);
+      ta.focus();
+      ta.select();
+      try { ta.setSelectionRange(0, text.length); } catch (e) {}
+      var ok = false;
+      try { ok = document.execCommand('copy'); } catch (e) { ok = false; }
+      document.body.removeChild(ta);
+      return ok;
+    } catch (e) {
+      return false;
+    }
+  }
+
+  function copyResult() {
+    var text = buildCopyText();
+
+    function finish(ok) {
+      if (ok) {
+        toast('복사했어요 · 카톡에 붙여넣어 주세요');
+      } else {
+        showModal({
+          title: '복사할 내용',
+          desc: '브라우저가 자동 복사를 막았어요. 아래 내용을 길게 눌러 전체 선택한 뒤 복사해 주세요.',
+          text: text,
+          ok: '닫기',
+          hideCancel: true
+        });
+        var area = $('modalText');
+        try { area.focus(); area.select(); } catch (e) {}
+      }
+    }
+
+    if (navigator.clipboard && navigator.clipboard.writeText) {
+      navigator.clipboard.writeText(text).then(function () {
+        finish(true);
+      }).catch(function () {
+        finish(fallbackCopy(text));
+      });
+    } else {
+      finish(fallbackCopy(text));
+    }
+  }
+
+  /* ---------- 모달 ---------- */
+  var modalOnOk = null;
+
+  function showModal(opts) {
+    $('modalTitle').textContent = opts.title || '확인';
+    $('modalDesc').textContent = opts.desc || '';
+    var ta = $('modalText');
+    if (opts.text) {
+      ta.hidden = false;
+      ta.value = opts.text;
+    } else {
+      ta.hidden = true;
+      ta.value = '';
+    }
+    var cancel = $('modalCancel');
+    cancel.hidden = !!opts.hideCancel;
+    cancel.textContent = opts.cancel || '취소';
+    $('modalOk').textContent = opts.ok || '확인';
+    modalOnOk = opts.onOk || null;
+    $('modal').hidden = false;
+    if (opts.text) {
+      setTimeout(function () { try { ta.focus(); ta.select(); } catch (e) {} }, 40);
+    } else {
+      setTimeout(function () { $('modalOk').focus(); }, 40);
+    }
+  }
+
+  function closeModal() {
+    $('modal').hidden = true;
+    modalOnOk = null;
+  }
+
+  /* ---------- 테마 ---------- */
+  function applyTheme(theme) {
+    document.documentElement.dataset.theme = theme;
+    var dark = theme === 'dark';
+    $('themeIcon').textContent = dark ? '☀️' : '🌙';
+    $('themeLabel').textContent = dark ? '라이트' : '다크';
+    $('themeBtn').setAttribute('aria-label', dark ? '라이트 모드로 전환' : '다크 모드로 전환');
+  }
+
+  function initTheme() {
+    var theme = document.documentElement.dataset.theme === 'dark' ? 'dark' : 'light';
+    applyTheme(theme);
+  }
+
+  /* ---------- 이벤트 ---------- */
+  function bind() {
+    var direct = $('directFormLink');
+    if (direct) direct.href = FORM_VIEW_URL;
+    $('themeBtn').addEventListener('click', function () {
+      var next = document.documentElement.dataset.theme === 'dark' ? 'light' : 'dark';
+      applyTheme(next);
+      try { localStorage.setItem(THEME_KEY, next); } catch (e) {}
+    });
+
+    $('nameInput').addEventListener('input', function (ev) {
+      form.name = ev.target.value;
+      renderPreview();
+      updateSubmitState();
+    });
+
+    $('nameInput').addEventListener('keydown', function (ev) {
+      if (ev.key === 'Enter') {
+        ev.preventDefault();
+        if (!$('submitBtn').disabled) submit();
+      }
+    });
+
+    $('submitBtn').addEventListener('click', submit);
+
+    $('copyBtn').addEventListener('click', copyResult);
+
+    $('resetBtn').addEventListener('click', function () {
+      if (entries.length === 0) {
+        toast('초기화할 내역이 없어요');
+        return;
+      }
+      showModal({
+        title: '내 화면 전체 초기화',
+        desc: entries.length + '명의 내 화면 기록이 모두 지워져요. 구글 폼에 저장된 응답은 그대로 남아요.',
+        ok: '초기화',
+        cancel: '취소',
+        onOk: function () {
+          entries = [];
+          save();
+          renderAll();
+          toast('이 화면 기록을 모두 지웠어요');
+        }
+      });
+    });
+
+    $('modalOk').addEventListener('click', function () {
+      var fn = modalOnOk;
+      closeModal();
+      if (typeof fn === 'function') fn();
+    });
+
+    $('modalCancel').addEventListener('click', closeModal);
+
+    $('modal').addEventListener('click', function (ev) {
+      if (ev.target === $('modal')) closeModal();
+    });
+
+    document.addEventListener('keydown', function (ev) {
+      if (ev.key === 'Escape' && !$('modal').hidden) closeModal();
+    });
+  }
+
+  /* ---------- 시작 ---------- */
+  initTheme();
+  load();
+  bind();
+  buildOptions();
+  renderPreview();
+  renderAll();
+  renderSaveStatus(true);
+})();
+</script>
+</body>
+</html>
