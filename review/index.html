@@ -455,8 +455,8 @@
   }
   .dp-row .evtag i { width: 7px; height: 7px; border-radius: 50%; }
   .dp-main { min-width: 0; flex: 1 1 auto; }
-  .dp-site { font-size: 11.5px; font-weight: 800; color: var(--accent-strong); }
-  .dp-title { font-size: 13.5px; font-weight: 700; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+  .dp-site { display: block; font-size: 11.5px; font-weight: 800; color: var(--accent-strong); line-height: 1.3; }
+  .dp-title { display: block; font-size: 13.5px; font-weight: 700; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; line-height: 1.35; }
   .dp-st { flex: 0 0 auto; font-size: 11px; font-weight: 800; border-radius: 7px; padding: 3px 9px; }
 
   /* ── save bar ─────────────────────────── */
@@ -1006,7 +1006,7 @@ function upcomingEvents() {
   });
   out.sort(function (a, b) {
     if (a.date !== b.date) return a.date < b.date ? -1 : 1;
-    return (EV_ORDER[a.type] || 9) - (EV_ORDER[b.type] || 9);
+    return evRank(a.type) - evRank(b.type);
   });
   return out;
 }
@@ -1021,9 +1021,12 @@ function eventsMap() {
     });
   });
   Object.keys(map).forEach(function (k) {
-    map[k].sort(function (a, b) { return (EV_ORDER[a.type] || 9) - (EV_ORDER[b.type] || 9); });
+    map[k].sort(function (a, b) { return evRank(a.type) - evRank(b.type); });
   });
   return map;
+}
+function evRank(type) {
+  return EV_ORDER[type] === undefined ? 9 : EV_ORDER[type];
 }
 function countByStatus(s) { return state.campaigns.filter(function (c) { return c.status === s; }).length; }
 
