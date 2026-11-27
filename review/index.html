@@ -715,7 +715,7 @@
 'use strict';
 
 /* ════════════════ 기본 데이터 ════════════════ */
-var DATA_VERSION = 3;
+var DATA_VERSION = 4;
 var LS_KEY = 'harim-campaign-dashboard';
 var THEME_KEY = 'harim-review-theme';
 var BLOG_URL = 'https://blog.naver.com/serenaoh92';
@@ -804,6 +804,41 @@ var DEFAULT_CAMPAIGNS = [
     address: '', manager: '',
     memo: '모집 3명 · 지원 19명 · 신청 마감 11/30(월)',
     link: '', missions: []
+  },
+  {
+    id: 'wg-smile', site: '후기업', type: '방문형', status: '발표대기',
+    title: '여의도 스마일삼겹 본점', code: '#13568',
+    published: '2026-12-10', applyDeadline: '2026-12-09',
+    visit: null, visitTime: '', deadline: '2026-12-24',
+    ratio: '2/5', reward: '40,000원 체험권',
+    address: '서울 영등포구 국제금융로8길 34 1층 108·109호', manager: '',
+    memo: '11/27 22:15 신청 완료 · 추가 기재 "평일 저녁, 주말 모두 방문 가능합니다"\n모집 11/25~12/9 · 리뷰어 발표 12/10 · 등록 12/10~12/24 · 결과 발표 12/24\n영업 월~금 12:00~02:00 / 토·일 12:00~24:00\n방문 2~3일 전 매장 예약 필수(당일 예약 불가) · 예약 시 "후기업체험단" 언급',
+    link: 'https://www.whogiup.com/details?idx=13568',
+    missions: [
+      M('블로그 사진 20장 이상'),
+      M('동영상 15초 이상'),
+      M('지도·위치·연락처 첨부'),
+      M('제목 키워드: 여의도맛집 · 여의도회식'),
+      M('네이버 영수증 리뷰 작성'),
+      M('네이버 클립 리뷰 작성')
+    ]
+  },
+  {
+    id: 'rv-1444522', site: '레뷰', type: '방문형', status: '발표대기',
+    title: '참손길지압힐링센터 여의도점', code: '#1444522',
+    published: '2026-12-04', applyDeadline: '2026-12-03',
+    visit: null, visitTime: '', deadline: '2026-12-18',
+    ratio: '31/4', reward: '참손길 집중관리 코스 1인 1회',
+    address: '서울 영등포구 여의대방로 375 아일렉스타워', manager: '',
+    memo: '11/27 신청 완료 · 족욕 10분 + 안마 60분 + 찜질 10분 (여성 대리인 체험 가능)\n신청 11/27~12/3 · 인플루언서 발표 12/4 · 콘텐츠 등록 12/5~12/18 · 결과 발표 12/21\n운영 월~토 10:00~22:00 / 일 10:00~20:00\n방문 2일 전 체험권 내 연락처로 예약 필수(당일 예약 불가)',
+    link: 'https://www.revu.net/campaign/1444522',
+    missions: [
+      M('블로그 본문 1,000자 이상'),
+      M('사진 13장 이상'),
+      M('동영상 15초 이상'),
+      M('지도 삽입'),
+      M('제목·본문에 여의도마사지 3회')
+    ]
   },
 
   /* ── 미선정 · 레뷰 ───────────────────────── */
