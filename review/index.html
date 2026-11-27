@@ -429,6 +429,7 @@
   .cal-cell .dnum { font-size: 13px; font-weight: 800; }
   .cal-cell .cdots { display: flex; gap: 3px; flex-wrap: wrap; min-height: 7px; }
   .cal-cell .cdot { width: 6px; height: 6px; border-radius: 50%; display: inline-block; }
+  .cal-cell .cmore { font-size: 9px; line-height: 1; font-weight: 800; color: var(--muted); }
   .cal-cell.today { border-color: var(--accent); box-shadow: 0 0 0 2px var(--accent-soft) inset; }
   .cal-cell.sel { border-color: var(--accent); background: var(--accent-soft); }
   .cal-cell.sel .dnum { color: var(--accent-strong); }
@@ -1242,7 +1243,7 @@ function renderList() {
   GROUPS.forEach(function (g) {
     var list = sortGroup(visible.filter(function (c) { return c.status === g.key; }), g.key);
     if (!list.length) return;
-    var open = state.open[g.key] !== false;
+    var open = state.open[g.key] !== false || state.fStatus === g.key;
     html += '<section class="group" data-g="' + g.key + '">' +
       '<button class="ghead" data-g="' + g.key + '">' +
       '<span class="gdot" style="background:' + g.color + '"></span>' +
@@ -1295,6 +1296,7 @@ function renderCalendar() {
     var dots = evs.slice(0, 4).map(function (e) {
       return '<span class="cdot ' + EV_CLS[e.type] + '"></span>';
     }).join('');
+    if (evs.length > 4) dots += '<span class="cmore">+' + (evs.length - 4) + '</span>';
     var cls = 'cal-cell';
     if (ds === today) cls += ' today';
     if (ds === state.cal.selected) cls += ' sel';
