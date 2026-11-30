@@ -993,6 +993,14 @@
 
   .btn.primary.sending { opacity: 0.85; }
 
+  /* ---------- 미반영 표시 ---------- */
+  .chip.w { background: rgba(226, 154, 46, 0.16); color: var(--amber); }
+
+  .sync-note.warn {
+    border-color: rgba(226, 154, 46, 0.5);
+    background: rgba(226, 154, 46, 0.1);
+  }
+
   /* ---------- 반응형 ---------- */
   @media (max-width: 760px) {
     .wrap { padding: 0 16px; }
@@ -1098,7 +1106,7 @@
   <!-- KPI -->
   <section class="kpi-grid" aria-label="선택 현황 요약">
     <div class="kpi" style="--c:var(--accent)">
-      <div class="kpi-head"><span class="kpi-dot" aria-hidden="true"></span>참여 인원 (내 화면)</div>
+      <div class="kpi-head"><span class="kpi-dot" aria-hidden="true"></span>참여 인원</div>
       <div class="kpi-value" id="kpiPeople">0<span class="unit">명</span></div>
       <div class="kpi-sub" id="kpiPeopleSub">아직 응답이 없어요</div>
     </div>
@@ -1164,7 +1172,7 @@
     </div>
     <p class="sync-note" style="margin-top:16px;margin-bottom:0">
       <span class="ico" aria-hidden="true">📮</span>
-      <span><b>선택 완료</b>를 누르면 응답이 <b>구글 폼에 자동 저장</b>되고, 아래 취합 현황에는 이 기기에서 입력한 내역이 바로 보여요.</span>
+      <span><b>선택 완료</b>를 누르면 응답이 <b>구글 설문에 저장</b>되고, 아래 취합 현황에 <b>모든 선생님의 선택</b>이 함께 쌓여요.</span>
     </p>
   </section>
 
@@ -1173,12 +1181,12 @@
     <div class="card-head">
       <h2>취합 현황</h2>
       <span class="count-badge" id="totalBadge">0명</span>
-      <span class="head-note">같은 이름으로 다시 제출하면 새 응답으로 저장돼요</span>
+      <span class="head-note">같은 이름으로 다시 제출하면 마지막 선택으로 반영돼요</span>
     </div>
 
-    <p class="sync-note">
+    <p class="sync-note" id="syncNote">
       <span class="ico" aria-hidden="true">ℹ️</span>
-      <span>이 취합 현황은 <b>이 브라우저에서 입력한 내역 기준</b>이에요. 전체 응답은 구글 폼 응답에 쌓입니다.</span>
+      <span id="syncNoteText">전체 응답을 불러오는 중…</span>
     </p>
 
     <div class="tally-grid">
@@ -1199,15 +1207,15 @@
     <div class="people-list" id="peopleList"></div>
 
     <div class="result-actions">
-      <button class="btn primary" id="copyBtn" type="button">📋 내 화면 취합 복사</button>
-      <button class="btn ghost" id="resetBtn" type="button">초기화</button>
+      <button class="btn primary" id="copyBtn" type="button">📋 전체 취합 복사</button>
+      <button class="btn ghost" id="refreshBtn" type="button">🔄 새로고침</button>
     </div>
   </section>
 
   <footer class="page-foot">
     <span class="foot-status">
       <span class="foot-dot" aria-hidden="true"></span>
-      <span id="saveStatus">응답은 구글 폼에 자동 저장돼요</span>
+      <span id="saveStatus">응답은 구글 설문에 저장돼요</span>
     </span>
     <span class="build">라파리나 베이글 · 1학년부 협의회 · <a class="foot-link" id="directFormLink" href="#" rel="noopener">폼에서 직접 제출</a></span>
   </footer>
@@ -1251,6 +1259,7 @@
   var EVENT_PLACE = '1층 교무실';
   var SHOP = '라파리나 베이글';
   var STORE_KEY = 'g1-snack-v1';
+  var PENDING_KEY = 'g1-snack-pending-v1';
   var THEME_KEY = 'g1-snack-theme';
 
   /* Google Form (1학년부 협의회 간식선택 · harim0219@gmail.com) */
@@ -1262,14 +1271,25 @@
     cream: 'entry.1611888777'
   };
 
+  /* Google Sheet (구글 설문 응답 시트 · harim0219@gmail.com) — 링크가 있는 사람 보기(읽기 전용) */
+  var SHEET_ID = '1KLrVyNO1hny_22vuAsW808ITdEA1prjb8bvCy-gf0zA';
+  var SHEET_GID = '677793599';
+  var SHEET_URL = 'https://docs.google.com/spreadsheets/d/' + SHEET_ID + '/gviz/tq?gid=' + SHEET_GID + '&headers=1';
+  var AUTO_REFRESH_MS = 30000;
+
   var bagelById = {};
   var creamById = {};
   BAGELS.forEach(function (b) { bagelById[b.id] = b; });
   CREAMS.forEach(function (c) { creamById[c.id] = c; });
 
-  var entries = [];
+  var entries = [];          /* 화면 전체(시트 + 미반영 제출) · 이름별 최신 1건 */
+  var serverEntries = [];    /* 시트에서 불러온 응답 */
+  var pending = [];          /* 이 기기에서 제출했지만 시트에서 아직 확인되지 않은 것 */
   var form = { name: '', bagel: null, cream: null };
-  var lastSavedAt = null;
+  var lastLoadedAt = null;
+  var loading = true;
+  var loadFailed = false;
+  var autoTimer = null;
 
   /* ---------- 유틸 ---------- */
   function $(id) { return document.getElementById(id); }
@@ -1302,15 +1322,16 @@
     toastTimer = setTimeout(function () { t.classList.remove('show'); }, 2300);
   }
 
-  /* ---------- 저장 ---------- */
-  function load() {
+  /* ---------- 이 기기 미반영 제출 저장 ---------- */
+  function loadPending() {
+    pending = [];
     var raw = null;
-    try { raw = localStorage.getItem(STORE_KEY); } catch (e) { raw = null; }
+    try { raw = localStorage.getItem(PENDING_KEY); } catch (e) { raw = null; }
     if (!raw) return;
     try {
       var data = JSON.parse(raw);
-      if (!data || !Array.isArray(data.entries)) return;
-      entries = data.entries.filter(function (e) {
+      if (!Array.isArray(data)) return;
+      pending = data.filter(function (e) {
         return e && typeof e.name === 'string' && e.name.trim() &&
           bagelById[e.bagel] && creamById[e.cream];
       }).map(function (e) {
@@ -1322,37 +1343,227 @@
           at: e.at || new Date().toISOString()
         };
       });
-      if (data.savedAt) lastSavedAt = data.savedAt;
-    } catch (e) {
-      entries = [];
-    }
+    } catch (e) { pending = []; }
   }
 
-  function save() {
-    lastSavedAt = new Date().toISOString();
-    var ok = true;
+  function savePending() {
     try {
-      localStorage.setItem(STORE_KEY, JSON.stringify({ entries: entries, savedAt: lastSavedAt }));
-    } catch (e) {
-      ok = false;
-    }
-    renderSaveStatus(ok);
-    return ok;
+      localStorage.setItem(PENDING_KEY, JSON.stringify(pending));
+      return true;
+    } catch (e) { return false; }
   }
 
-  function renderSaveStatus(ok) {
-    var el = $('saveStatus');
-    if (!el) return;
-    if (ok === false) {
-      el.textContent = '화면 기록에 실패했어요 · 결과를 복사해 두세요';
-      return;
+  /* ---------- 시트 읽기 (JSONP · 로그인 없이 읽기 전용) ---------- */
+  function jsonpSheet() {
+    return new Promise(function (resolve, reject) {
+      var done = false;
+      var script = document.createElement('script');
+      var timer = setTimeout(function () {
+        if (done) return;
+        done = true;
+        cleanup();
+        reject(new Error('timeout'));
+      }, 15000);
+
+      function cleanup() {
+        try { if (script.parentNode) script.parentNode.removeChild(script); } catch (e) {}
+      }
+
+      window.google = window.google || {};
+      window.google.visualization = window.google.visualization || {};
+      window.google.visualization.Query = window.google.visualization.Query || {};
+      window.google.visualization.Query.setResponse = function (resp) {
+        if (done) return;
+        done = true;
+        clearTimeout(timer);
+        cleanup();
+        resolve(resp);
+      };
+
+      script.onerror = function () {
+        if (done) return;
+        done = true;
+        clearTimeout(timer);
+        cleanup();
+        reject(new Error('network'));
+      };
+
+      script.src = SHEET_URL + '&tqx=out:json&_=' + Date.now();
+      document.head.appendChild(script);
+    });
+  }
+
+  function cellText(cell) {
+    if (!cell) return '';
+    if (cell.f != null && cell.f !== '') return String(cell.f);
+    if (cell.v == null) return '';
+    return String(cell.v);
+  }
+
+  function cellDate(cell) {
+    if (!cell) return null;
+    var v = cell.v;
+    if (typeof v === 'string') {
+      var m = v.match(/^Date\((\d+),(\d+),(\d+)(?:,(\d+),(\d+),(\d+))?\)$/);
+      if (m) return new Date(+m[1], +m[2], +m[3], +(m[4] || 0), +(m[5] || 0), +(m[6] || 0));
     }
-    if (!lastSavedAt) {
-      el.textContent = '응답은 구글 폼에 자동 저장돼요';
-      return;
+    var f = typeof cell.f === 'string' ? cell.f : '';
+    if (f) {
+      var k = f.match(/(\d{4})\.\s*(\d{1,2})\.\s*(\d{1,2})\.?\s*(오전|오후|AM|PM)?\s*(\d{1,2}):(\d{2})(?::(\d{2}))?/);
+      if (k) {
+        var hour = +k[5];
+        var ap = k[4];
+        if (ap === '오후' || ap === 'PM') { if (hour < 12) hour += 12; }
+        else if (ap === '오전' || ap === 'AM') { if (hour === 12) hour = 0; }
+        return new Date(+k[1], +k[2] - 1, +k[3], hour, +k[6], +(k[7] || 0));
+      }
     }
-    var d = new Date(lastSavedAt);
-    el.textContent = '이 기기 기록 · 마지막 제출 ' + (isNaN(d.getTime()) ? '' : fmtTime(d));
+    if (typeof v === 'number') {
+      var d = new Date(v);
+      if (!isNaN(d.getTime())) return d;
+    }
+    return null;
+  }
+
+  function parseSheet(resp) {
+    var out = [];
+    if (!resp || !resp.table || !resp.table.rows) return out;
+    var cols = resp.table.cols || [];
+    var labels = cols.map(function (c) { return String((c && (c.label || c.id)) || ''); });
+    function findCol(needle, fallback) {
+      for (var i = 0; i < labels.length; i++) {
+        if (labels[i].indexOf(needle) !== -1) return i;
+      }
+      return fallback;
+    }
+    var iTime = findCol('타임스탬프', 0);
+    var iName = findCol('성함', 1);
+    var iBagel = findCol('선택 1', 2);
+    var iCream = findCol('선택 2', 3);
+
+    resp.table.rows.forEach(function (row, idx) {
+      var cells = (row && row.c) ? row.c : [];
+      var name = cellText(cells[iName]).trim().replace(/\s+/g, ' ');
+      var bagelName = cellText(cells[iBagel]).trim();
+      var creamName = cellText(cells[iCream]).trim();
+      if (!name || !bagelName || !creamName) return;
+
+      var bagelId = null;
+      var creamId = null;
+      BAGELS.forEach(function (b) { if (b.name === bagelName) bagelId = b.id; });
+      CREAMS.forEach(function (c) { if (c.name === creamName) creamId = c.id; });
+      if (!bagelId || !creamId) return;
+
+      var d = cellDate(cells[iTime]);
+      out.push({
+        id: 'srv-' + idx,
+        name: name,
+        bagel: bagelId,
+        cream: creamId,
+        at: d ? d.toISOString() : '',
+        ts: d ? d.getTime() : 0,
+        source: 'sheet'
+      });
+    });
+
+    return out;
+  }
+
+  /* ---------- 합치기 · 이름별 최신 1건 ---------- */
+  function mergeEntries() {
+    var all = serverEntries.concat(pending.map(function (p) {
+      return {
+        id: p.id,
+        name: p.name,
+        bagel: p.bagel,
+        cream: p.cream,
+        at: p.at,
+        ts: new Date(p.at).getTime() || 0,
+        source: 'pending'
+      };
+    }));
+
+    var byName = {};
+    var order = [];
+    all.slice().sort(function (a, b) { return a.ts - b.ts; }).forEach(function (e) {
+      if (!byName[e.name]) order.push(e.name);
+      byName[e.name] = e;
+    });
+    entries = order.map(function (n) { return byName[n]; });
+  }
+
+  /* 시트에 반영된 제출은 대기 목록에서 제거 */
+  function reconcilePending() {
+    if (!pending.length) return false;
+    var before = pending.length;
+    pending = pending.filter(function (p) {
+      var pTs = new Date(p.at).getTime() || 0;
+      return !serverEntries.some(function (s) {
+        if (s.name !== p.name) return false;
+        if (s.ts >= pTs - 10 * 60 * 1000 && s.bagel === p.bagel && s.cream === p.cream) return true;
+        return s.ts > pTs;
+      });
+    });
+    if (pending.length !== before) {
+      savePending();
+      return true;
+    }
+    return false;
+  }
+
+  /* ---------- 새로고침 ---------- */
+  function refresh(opts) {
+    opts = opts || {};
+    if (!opts.silent && serverEntries.length === 0) {
+      loading = true;
+      renderLoadState();
+    }
+    return jsonpSheet().then(function (resp) {
+      serverEntries = parseSheet(resp);
+      loading = false;
+      loadFailed = false;
+      lastLoadedAt = new Date();
+      reconcilePending();
+      mergeEntries();
+      renderAll();
+      renderLoadState();
+      return true;
+    }).catch(function () {
+      loading = false;
+      loadFailed = true;
+      mergeEntries();
+      renderAll();
+      renderLoadState();
+      return false;
+    });
+  }
+
+  function renderLoadState() {
+    var note = $('syncNote');
+    var text = $('syncNoteText');
+
+    if (note) note.classList.remove('warn');
+
+    if (text) {
+      if (loading && serverEntries.length === 0) {
+        text.innerHTML = '전체 응답을 불러오는 중…';
+      } else if (loadFailed) {
+        if (note) note.classList.add('warn');
+        text.innerHTML = '<b>전체 현황을 불러오지 못했어요.</b> 잠시 뒤 <b>새로고침</b>을 눌러 주세요.';
+      } else {
+        var t = lastLoadedAt ? fmtTime(lastLoadedAt) : '';
+        text.innerHTML = '구글 설문 응답 <b>전체 현황</b>이에요. ' +
+          (t ? '마지막 새로고침 <b>' + t + '</b> · ' : '') +
+          '30초마다 자동으로 갱신돼요.';
+      }
+    }
+
+    var st = $('saveStatus');
+    if (st) {
+      if (loadFailed) st.textContent = '전체 현황을 불러오지 못했어요';
+      else if (lastLoadedAt) st.textContent = '전체 응답은 구글 설문에 저장 · 마지막 새로고침 ' + fmtTime(lastLoadedAt);
+      else st.textContent = '응답은 구글 설문에 저장돼요';
+    }
   }
 
   /* ---------- 옵션 렌더 ---------- */
@@ -1426,7 +1637,7 @@
     if (ready) {
       var dup = entries.some(function (e) { return e.name === name; });
       hint.textContent = dup
-        ? '같은 이름의 화면 기록이 있어요 · 제출하면 새 응답으로 저장돼요'
+        ? '이미 등록된 성함이에요 · 제출하면 마지막 선택으로 바뀜니다'
         : '준비됐어요 · ' + name + ' 선생님';
     } else if (!name && !form.bagel && !form.cream) {
       hint.textContent = '성함과 두 가지 선택을 모두 고르면 제출돼요';
@@ -1470,9 +1681,13 @@
     $('peopleMeta').textContent = total + '명';
 
     $('kpiPeople').innerHTML = total + '<span class="unit">명</span>';
-    $('kpiPeopleSub').textContent = total === 0
-      ? '아직 응답이 없어요'
-      : '선택 1 ' + total + '개 · 선택 2 ' + total + '개';
+    if (loading && serverEntries.length === 0) {
+      $('kpiPeopleSub').textContent = '전체 응답을 불러오는 중';
+    } else if (total === 0) {
+      $('kpiPeopleSub').textContent = loadFailed ? '전체 현황을 불러오지 못했어요' : '아직 응답이 없어요';
+    } else {
+      $('kpiPeopleSub').textContent = '선택 1 ' + total + '개 · 선택 2 ' + total + '개';
+    }
 
     var tb = topOf('bagel', BAGELS);
     var tc = topOf('cream', CREAMS);
@@ -1530,10 +1745,21 @@
       var empty = document.createElement('div');
       empty.className = 'empty';
       empty.style.gridColumn = '1 / -1';
+      var eTitle = '아직 응답이 없어요';
+      var eSub = '첫 번째 선택을 남겨 주세요';
+      if (loading && serverEntries.length === 0) {
+        eTitle = '전체 응답을 불러오는 중…';
+        eSub = '잠시만 기다려 주세요';
+      } else if (loadFailed) {
+        eTitle = '전체 현황을 불러오지 못했어요';
+        eSub = '새로고침을 눌러 다시 시도해 주세요';
+      }
       empty.innerHTML =
         '<div class="e-ico" aria-hidden="true">🥯</div>' +
-        '<div class="e-title">아직 응답이 없어요</div>' +
-        '<div class="e-sub">첫 번째 선택을 남겨 주세요</div>';
+        '<div class="e-title"></div>' +
+        '<div class="e-sub"></div>';
+      empty.querySelector('.e-title').textContent = eTitle;
+      empty.querySelector('.e-sub').textContent = eSub;
       box.appendChild(empty);
       return;
     }
@@ -1575,26 +1801,18 @@
       cc.textContent = creamById[e.cream] ? creamById[e.cream].name : e.cream;
       chips.appendChild(cb);
       chips.appendChild(cc);
+      if (e.source === 'pending') {
+        var cw = document.createElement('span');
+        cw.className = 'chip w';
+        cw.textContent = '전송 확인 중';
+        chips.appendChild(cw);
+      }
 
       main.appendChild(top);
       main.appendChild(chips);
 
-      var del = document.createElement('button');
-      del.type = 'button';
-      del.className = 'del';
-      del.setAttribute('aria-label', e.name + ' 화면 기록 삭제');
-      del.title = '이 화면에서만 삭제';
-      del.textContent = '✕';
-      del.addEventListener('click', function () {
-        entries = entries.filter(function (x) { return x.id !== e.id; });
-        save();
-        renderAll();
-        toast(e.name + ' 화면 기록만 지웠어요');
-      });
-
       el.appendChild(no);
       el.appendChild(main);
-      el.appendChild(del);
       box.appendChild(el);
     });
   }
@@ -1733,32 +1951,36 @@
 
     setSending(true);
 
-    sendToGoogleForm(name, bagelName, creamName).then(function (ok) {
-      /* 내 기기 기록 */
-      var existing = null;
-      for (var i = 0; i < entries.length; i++) {
-        if (entries[i].name === name) { existing = entries[i]; break; }
-      }
-      var now = new Date().toISOString();
-      if (existing) {
-        existing.bagel = bagelId;
-        existing.cream = creamId;
-        existing.at = now;
-      } else {
-        entries.push({ id: newId(), name: name, bagel: bagelId, cream: creamId, at: now });
-      }
-      save();
-      renderAll();
+    /* 같은 이름의 이전 미반영 제출은 대체 */
+    var item = { id: newId(), name: name, bagel: bagelId, cream: creamId, at: new Date().toISOString() };
+    pending = pending.filter(function (p) { return p.name !== name; });
+    pending.push(item);
+    savePending();
+    mergeEntries();
+    renderAll();
 
+    sendToGoogleForm(name, bagelName, creamName).then(function (ok) {
       if (ok) {
-        toast('제출이 완료되었어요! ' + name + ' · ' + bagelName + ' + ' + creamName);
+        toast('제출 완료! ' + name + ' · ' + bagelName + ' + ' + creamName);
       } else {
-        toast('이 화면에는 기록했어요 · 폼 전송을 확인하지 못했어요');
+        toast('이 화면에는 남겼어요 · 전송 확인은 다시 시도할게요');
       }
 
       resetForm();
       setSending(false);
+      waitForSheet(0);
     });
+  }
+
+  /* 제출 후 시트에 반영될 때까지 짧게 몇 차례 확인 */
+  function waitForSheet(attempt) {
+    var delays = [2500, 4000, 6000, 9000, 12000];
+    if (attempt >= delays.length) return;
+    setTimeout(function () {
+      refresh({ silent: true }).then(function () {
+        if (pending.length && attempt + 1 < delays.length) waitForSheet(attempt + 1);
+      });
+    }, delays[attempt]);
   }
 
   /* ---------- 복사 ---------- */
@@ -1798,8 +2020,7 @@
     }
 
     lines.push('');
-    lines.push('▪ 내 화면 기록 기준 · 전체 응답은 구글 폼에 저장');
-    lines.push('▪ 작성 ' + fmtStamp(new Date().toISOString()));
+    lines.push('▪ 전체 응답 기준 (구글 설문) · ' + fmtStamp(new Date().toISOString()) + ' 조회');
     return lines.join('\n');
   }
 
@@ -1927,23 +2148,9 @@
 
     $('copyBtn').addEventListener('click', copyResult);
 
-    $('resetBtn').addEventListener('click', function () {
-      if (entries.length === 0) {
-        toast('초기화할 내역이 없어요');
-        return;
-      }
-      showModal({
-        title: '내 화면 전체 초기화',
-        desc: entries.length + '명의 내 화면 기록이 모두 지워져요. 구글 폼에 저장된 응답은 그대로 남아요.',
-        ok: '초기화',
-        cancel: '취소',
-        onOk: function () {
-          entries = [];
-          save();
-          renderAll();
-          toast('이 화면 기록을 모두 지웠어요');
-        }
-      });
+    $('refreshBtn').addEventListener('click', function () {
+      toast('전체 현황을 새로 불러오는 중…');
+      refresh();
     });
 
     $('modalOk').addEventListener('click', function () {
@@ -1963,14 +2170,38 @@
     });
   }
 
+  /* ---------- 자동 새로고침 ---------- */
+  var ticking = false;
+
+  function startAutoRefresh() {
+    if (autoTimer) clearInterval(autoTimer);
+    autoTimer = setInterval(function () {
+      if (document.hidden || sending || ticking) return;
+      ticking = true;
+      refresh({ silent: true }).then(function () { ticking = false; });
+    }, AUTO_REFRESH_MS);
+
+    if (document.addEventListener) {
+      document.addEventListener('visibilitychange', function () {
+        if (!document.hidden && !sending && !ticking) {
+          ticking = true;
+          refresh({ silent: true }).then(function () { ticking = false; });
+        }
+      });
+    }
+  }
+
   /* ---------- 시작 ---------- */
   initTheme();
-  load();
+  loadPending();
   bind();
   buildOptions();
   renderPreview();
+  mergeEntries();
   renderAll();
-  renderSaveStatus(true);
+  renderLoadState();
+  refresh();
+  startAutoRefresh();
 })();
 </script>
 </body>
