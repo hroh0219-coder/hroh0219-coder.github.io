@@ -697,6 +697,7 @@
     </div>
     <div class="field"><label for="fAddrInput">방문지 주소</label><input id="fAddrInput" placeholder="서울 영등포구 여의나루로 113 2층"></div>
     <div class="field"><label for="fLinkInput">캠페인 링크</label><input id="fLinkInput" placeholder="https://"></div>
+    <div class="field"><label for="fReviewInput">리뷰 URL</label><input id="fReviewInput" placeholder="https://blog.naver.com/serenaoh92/..."></div>
     <div class="field"><label for="fMemoInput">메모</label><textarea id="fMemoInput" placeholder="예약 확정 · 준비물 · 주의사항"></textarea></div>
     <div class="sec-title">미션 체크</div>
     <div id="missionList"></div>
@@ -715,7 +716,7 @@
 'use strict';
 
 /* ════════════════ 기본 데이터 ════════════════ */
-var DATA_VERSION = 5;
+var DATA_VERSION = 6;
 var LS_KEY = 'harim-campaign-dashboard';
 var THEME_KEY = 'harim-review-theme';
 var BLOG_URL = 'https://blog.naver.com/serenaoh92';
@@ -723,24 +724,25 @@ var BLOG_URL = 'https://blog.naver.com/serenaoh92';
 function M(label, done) { return { label: label, done: !!done }; }
 
 var DEFAULT_CAMPAIGNS = [
-  /* ── 선정 · 진행중 ───────────────────────── */
+  /* ── 리뷰 완료 ─────────────────────── */
   {
-    id: 'rn-1540210', site: '리뷰노트', type: '방문형', status: '선정',
+    id: 'rn-1540210', site: '리뷰노트', type: '방문형', status: '완료',
     title: '우대포 여의도점', code: '#1540210',
     published: '2026-11-23', applyDeadline: null,
     visit: '2026-11-28', visitTime: '17:00', deadline: '2026-12-21',
     ratio: '86/30', reward: '40,000원 식사권',
     address: '서울 영등포구 여의나루로 113 2층',
     manager: '010-7458-7719',
-    memo: '11/23 18:00 첫 선정 · 11/28(토) 17:00 방문 완료(성인 2·아이 1)\n리뷰 초안 11/28 네이버 메일 발송 · 11/30 리뷰URL 등록 완료 → 남은 일은 블로그 발행\n영업 11:00~21:00 · 당일 예약·방문 불가 · 배달·포장 불가',
+    memo: '11/23 18:00 첫 선정 · 11/28(토) 17:00 방문 완료(성인 2·아이 1)\n11/30 11:55 블로그 리뷰 발행 · 리뷰노트 리뷰URL 등록 완료 (12/2 확인, 마감 전까지 수정 가능)\n리뷰 마감 12/21이 지나면 리뷰노트에서 자동으로 [등록 완료] 처리',
     link: 'https://www.reviewnote.co.kr/campaigns/1540210',
+    reviewUrl: 'https://blog.naver.com/serenaoh92/224498028102',
     missions: [
-      M('키워드: 여의도 고기집 · 회식 장소 · 맛집'),
-      M('사진 15장 이상'),
-      M('본문 1,000자 이상'),
-      M('지도 첨부'),
-      M('동영상 또는 GIF'),
-      M('공정위 표기')
+      M('키워드: 여의도 고기집 · 회식 장소 · 맛집', true),
+      M('사진 15장 이상', true),
+      M('본문 1,000자 이상', true),
+      M('지도 첨부', true),
+      M('동영상 또는 GIF', true),
+      M('공정위 표기', true)
     ]
   },
 
@@ -1084,6 +1086,7 @@ function upcomingEvents() {
   var today = todayYmd();
   var out = [];
   state.campaigns.forEach(function (c) {
+    if (c.status === '완료') return; // 리뷰까지 끝난 건은 다가오는 일정에서 뺀다
     eventsOf(c).forEach(function (e) {
       // 발표일은 결과 확인이 필요한 발표 대기 건만 "다가오는" 일정으로 본다
       if (e.type === '발표' && c.status !== '발표대기' && c.status !== '선정') return;
@@ -1294,7 +1297,7 @@ function cardHTML(c) {
   var done = missions.filter(function (m) { return m.done; }).length;
   var foot = '';
   var showDots = (c.status === '선정' || c.status === '완료') && missions.length > 0;
-  if (showDots || c.link) {
+  if (showDots || c.link || c.reviewUrl) {
     foot = '<div class="cfoot">';
     if (showDots) {
       foot += '<div class="dots-prog">' + missions.map(function (m, i) {
@@ -1303,6 +1306,9 @@ function cardHTML(c) {
     }
     if (c.link) {
       foot += '<a class="link-btn" href="' + esc(c.link) + '" target="_blank" rel="noopener" data-link="1">링크 ↗</a>';
+    }
+    if (c.reviewUrl) {
+      foot += '<a class="link-btn" href="' + esc(c.reviewUrl) + '" target="_blank" rel="noopener" data-link="1">리뷰 ↗</a>';
     }
     foot += '</div>';
   }
@@ -1496,6 +1502,7 @@ function openModal(id) {
   $('#fManagerInput').value = (c && c.manager) || '';
   $('#fAddrInput').value = (c && c.address) || '';
   $('#fLinkInput').value = (c && c.link) || '';
+  $('#fReviewInput').value = (c && c.reviewUrl) || '';
   $('#fMemoInput').value = (c && c.memo) || '';
   renderMissions((c && c.missions) || []);
   $('#btnDelete').style.display = c ? '' : 'none';
@@ -1543,6 +1550,7 @@ function saveModal() {
     address: $('#fAddrInput').value.trim(),
     manager: $('#fManagerInput').value.trim(),
     link: $('#fLinkInput').value.trim(),
+    reviewUrl: $('#fReviewInput').value.trim(),
     memo: $('#fMemoInput').value,
     missions: collectMissions()
   };
@@ -1611,6 +1619,7 @@ function importJson(file) {
           address: c.address || '',
           manager: c.manager || '',
           link: c.link || '',
+          reviewUrl: c.reviewUrl || '',
           memo: c.memo || '',
           missions: Array.isArray(c.missions) ? c.missions.map(function (m) {
             return { label: m.label || m.t || '', done: !!m.done };
