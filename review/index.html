@@ -716,7 +716,7 @@
 'use strict';
 
 /* ════════════════ 기본 데이터 ════════════════ */
-var DATA_VERSION = 7;
+var DATA_VERSION = 8;
 var LS_KEY = 'harim-campaign-dashboard';
 var THEME_KEY = 'harim-review-theme';
 var BLOG_URL = 'https://blog.naver.com/serenaoh92';
@@ -793,6 +793,23 @@ var DEFAULT_CAMPAIGNS = [
     address: '', manager: '',
     memo: '11/30 11:20 신청 완료 · 모집 11/25~12/7 · 발표 12/7 · 체험·리뷰 12/8~12/20\n하루 전 예약 필수 · 이용 13~17시 / 20~21시 · 런치 제외·포장 불가',
     link: 'https://4blog.net/campaign/401274/', missions: []
+  },
+  {
+    id: 'rv-1447125', site: '레뷰', type: '방문형', status: '발표대기',
+    title: '서울크루즈_12월8일', code: '#1447125',
+    published: '2026-12-07', applyDeadline: '2026-12-06',
+    visit: null, visitTime: '', deadline: '2026-12-10',
+    ratio: '3/20', reward: '스페셜 불꽃크루즈 120분 코스 2인 (추가 대인 49,000원·소인 39,000원)',
+    address: '서울 영등포구 여의도한강공원길 231 (여의도2·3주차장)', manager: '02-784-5554 / 1551-1132',
+    memo: '12/2 11:24 신청 완료 · [2인] 1인 체험 불가 · 모집 20명 · 지원 3명\n신청 12/2~12/6 · 발표 12/7(월) · 콘텐츠 등록 12/8~12/10 · 리뷰마감 12/10(연장 불가)\n체험 12/8(화) 18:00 출항 · 17:00~17:30까지 승선장소 도착 필수\n추가금 대인 49,000원 / 소인 39,000원 · 선정일 당일 해피콜 수신 필수\n주차비 미제공(여의도 2·3주차장)',
+    link: 'https://www.revu.net/campaign/1447125',
+    missions: [
+      M('키워드: 한강유람선 · 서울크루즈'),
+      M('본문 1,000자 이상'),
+      M('사진 15장 이상'),
+      M('동영상 첨부'),
+      M('지도 삽입')
+    ]
   },
   {
     id: 'rn-1566663', site: '리뷰노트', type: '방문형', status: '발표대기',
