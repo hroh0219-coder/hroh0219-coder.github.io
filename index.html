@@ -543,6 +543,10 @@
 
   #drinkGrid { grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); }
 
+  @media (max-width: 760px) {
+    #drinkGrid { grid-template-columns: 1fr 1fr; }
+  }
+
   .opt[aria-pressed="true"] {
     border-color: var(--accent);
     background: var(--accent-soft);
@@ -1149,7 +1153,7 @@
       <div class="notice-ico" aria-hidden="true">✅</div>
       <div>
         <div class="notice-label">선택 규칙</div>
-        <div class="notice-value">1인 택3 · 베이글 + 크림 + 음료</div>
+        <div class="notice-value">1인 택3</div>
       </div>
     </div>
   </section>
