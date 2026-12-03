@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="color-scheme" content="light dark">
 <meta name="theme-color" content="#6D4AFF">
-<meta name="description" content="12/7 (월) 5교시 1학년부 협의회 간식 선택 · 라파리나 베이글 1인 택2">
+<meta name="description" content="12/7 (월) 5교시 1학년부 협의회 간식 선택 · 라파리나 베이글 1인 택3 (베이글 + 크림치즈 + 음료)">
 <title>1학년부 협의회 간식선택</title>
 <script>
 (function () {
@@ -503,6 +503,37 @@
     transition: background 0.16s, border-color 0.16s, color 0.16s;
   }
 
+  .opt .temp,
+  .trow-name .temp {
+    flex: none;
+    padding: 2px 7px;
+    border-radius: 6px;
+    font-size: 10.5px;
+    font-weight: 800;
+    letter-spacing: 0.01em;
+    line-height: 1.45;
+  }
+
+  .opt .temp.hot,
+  .trow-name .temp.hot { background: rgba(226, 154, 46, 0.16); color: #b0731a; }
+  .opt .temp.ice,
+  .trow-name .temp.ice { background: rgba(59, 130, 246, 0.14); color: #2f6fd0; }
+
+  [data-theme="dark"] .opt .temp.hot,
+  [data-theme="dark"] .trow-name .temp.hot { background: rgba(240, 180, 84, 0.18); color: #f0b454; }
+  [data-theme="dark"] .opt .temp.ice,
+  [data-theme="dark"] .trow-name .temp.ice { background: rgba(122, 168, 255, 0.18); color: #8cb6ff; }
+
+  .trow-name .temp {
+    display: inline-block;
+    margin-left: 5px;
+    padding: 1px 5px;
+    font-size: 10px;
+    vertical-align: 1px;
+  }
+
+  #drinkGrid { grid-template-columns: repeat(auto-fit, minmax(178px, 1fr)); }
+
   .opt[aria-pressed="true"] {
     border-color: var(--accent);
     background: var(--accent-soft);
@@ -663,6 +694,7 @@
   }
 
   .tally-title .tag.c { background: var(--sky); }
+  .tally-title .tag.d { background: var(--green); }
 
   .tally-list { list-style: none; margin: 0; padding: 0; }
 
@@ -702,6 +734,7 @@
   }
 
   .trow-bar.c i { background: linear-gradient(90deg, var(--sky), #7ab8ff); }
+  .trow-bar.d i { background: linear-gradient(90deg, var(--green), #6fe3b4); }
 
   .trow-count {
     min-width: 26px;
@@ -807,6 +840,15 @@
 
   .chip.b { background: var(--chip-b); color: var(--chip-b-text); }
   .chip.c { background: var(--chip-c); color: var(--chip-c-text); }
+  .chip.d { background: rgba(18, 185, 129, 0.14); color: #0d8f66; }
+  .chip.mut {
+    background: var(--card);
+    border: 1px dashed var(--border-strong);
+    color: var(--muted);
+    font-weight: 600;
+  }
+
+  [data-theme="dark"] .chip.d { background: rgba(52, 211, 153, 0.16); color: #6ee7b7; }
 
   .del {
     flex: none;
@@ -1058,7 +1100,7 @@
           <span class="sep hide-sm" aria-hidden="true">·</span>
           <span>라파리나 베이글</span>
           <span class="sep" aria-hidden="true">·</span>
-          <span>1인 택2 <span class="hide-xs">(선택 1 1개 + 선택 2 1개)</span></span>
+          <span>1인 택3 <span class="hide-xs">(선택 1 + 선택 2 + 음료)</span></span>
         </div>
       </div>
     </div>
@@ -1091,14 +1133,14 @@
       <div class="notice-ico" aria-hidden="true">🥯</div>
       <div>
         <div class="notice-label">간식구입</div>
-        <div class="notice-value">라파리나 베이글</div>
+        <div class="notice-value">라파리나 베이글 + 음료</div>
       </div>
     </div>
     <div class="notice-item">
       <div class="notice-ico" aria-hidden="true">✅</div>
       <div>
         <div class="notice-label">선택 규칙</div>
-        <div class="notice-value">1인 택2 · 선택 1 + 선택 2</div>
+        <div class="notice-value">1인 택3 · 베이글 + 크림 + 음료</div>
       </div>
     </div>
   </section>
@@ -1120,14 +1162,19 @@
       <div class="kpi-value small" id="kpiCream">—</div>
       <div class="kpi-sub" id="kpiCreamSub">선택 없음</div>
     </div>
+    <div class="kpi" style="--c:var(--green)">
+      <div class="kpi-head"><span class="kpi-dot" aria-hidden="true"></span>음료 인기 1위</div>
+      <div class="kpi-value small" id="kpiDrink">—</div>
+      <div class="kpi-sub" id="kpiDrinkSub">선택 없음</div>
+    </div>
   </section>
 
   <!-- 선택 입력 -->
   <section class="card form-card" aria-label="간식 선택">
     <div class="card-head">
       <h2>간식 선택하기</h2>
-      <span class="count-badge">1인 택2</span>
-      <span class="head-note">성함 + 선택 1 + 선택 2</span>
+      <span class="count-badge">1인 택3</span>
+      <span class="head-note">성함 + 선택 1 + 선택 2 + 음료</span>
     </div>
 
     <label class="field-label" for="nameInput">성함</label>
@@ -1155,6 +1202,15 @@
       <div class="opt-grid" id="creamGrid" role="group" aria-label="선택 2 항목"></div>
     </div>
 
+    <div class="step">
+      <div class="step-head">
+        <span class="step-no">3</span>
+        <h3>선택 3 · 음료</h3>
+        <span class="step-note">음료 10종 중 1개 (핫 · 아이스)</span>
+      </div>
+      <div class="opt-grid" id="drinkGrid" role="group" aria-label="음료 항목"></div>
+    </div>
+
     <div class="preview" aria-live="polite">
       <div class="preview-head"><span aria-hidden="true">✨</span> 실시간 미리보기</div>
       <div class="preview-body" id="previewBody">
@@ -1163,6 +1219,8 @@
         <span class="pv empty" id="pvBagel"><span class="k">선택 1</span>—</span>
         <span class="pv-plus" aria-hidden="true">+</span>
         <span class="pv empty" id="pvCream"><span class="k">선택 2</span>—</span>
+        <span class="pv-plus" aria-hidden="true">+</span>
+        <span class="pv empty" id="pvDrink"><span class="k">음료</span>—</span>
       </div>
     </div>
 
@@ -1197,6 +1255,10 @@
       <div class="tally-block">
         <div class="tally-title"><span class="tag c" aria-hidden="true"></span>선택 2<span class="mini" id="creamTotal">총 0개</span></div>
         <ul class="tally-list" id="creamTally"></ul>
+      </div>
+      <div class="tally-block">
+        <div class="tally-title"><span class="tag d" aria-hidden="true"></span>선택 3 · 음료<span class="mini" id="drinkTotal">총 0개</span></div>
+        <ul class="tally-list" id="drinkTally"></ul>
       </div>
     </div>
 
@@ -1254,6 +1316,19 @@
     { id: 'onioncream', name: '어니언크림치즈', emoji: '🧅' }
   ];
 
+  var DRINKS = [
+    { id: 'ame-hot', name: '아메리카노', temp: '핫', emoji: '☕', form: '아메리카노 (핫)' },
+    { id: 'ame-ice', name: '아메리카노', temp: '아이스', emoji: '☕', form: '아메리카노 (아이스)' },
+    { id: 'latte-hot', name: '라떼', temp: '핫', emoji: '🥛', form: '라떼 (핫)' },
+    { id: 'latte-ice', name: '라떼', temp: '아이스', emoji: '🥛', form: '라떼 (아이스)' },
+    { id: 'vanila-hot', name: '바닐라빈라떼', temp: '핫', emoji: '🍦', form: '바닐라빈라떼 (핫)' },
+    { id: 'vanila-ice', name: '바닐라빈라떼', temp: '아이스', emoji: '🍦', form: '바닐라빈라떼 (아이스)' },
+    { id: 'matcha-hot', name: '말차라떼', temp: '핫', emoji: '🍵', form: '말차라떼 (핫)' },
+    { id: 'matcha-ice', name: '말차라떼', temp: '아이스', emoji: '🍵', form: '말차라떼 (아이스)' },
+    { id: 'choco-hot', name: '초코라떼', temp: '핫', emoji: '🍫', form: '초코라떼 (핫)' },
+    { id: 'choco-ice', name: '초코라떼', temp: '아이스', emoji: '🍫', form: '초코라떼 (아이스)' }
+  ];
+
   var TITLE = '1학년부 협의회 간식선택';
   var EVENT_DATE = '12/7 (월) 5교시';
   var EVENT_PLACE = '1층 교무실';
@@ -1268,7 +1343,8 @@
   var ENTRY = {
     name: 'entry.1861322442',
     bagel: 'entry.561388650',
-    cream: 'entry.1611888777'
+    cream: 'entry.1611888777',
+    drink: 'entry.122462889'
   };
 
   /* Google Sheet (구글 설문 응답 시트 · harim0219@gmail.com) — 링크가 있는 사람 보기(읽기 전용) */
@@ -1279,13 +1355,33 @@
 
   var bagelById = {};
   var creamById = {};
+  var drinkById = {};
   BAGELS.forEach(function (b) { bagelById[b.id] = b; });
   CREAMS.forEach(function (c) { creamById[c.id] = c; });
+  DRINKS.forEach(function (d) { drinkById[d.id] = d; });
+
+  /* 음료 표시 이름 : '아메리카노 (핫)' */
+  function drinkText(id) {
+    var d = id ? drinkById[id] : null;
+    if (!d) return '';
+    return d.name + ' (' + d.temp + ')';
+  }
+
+  /* 시트·폼의 음료 답을 id로 변환 (표기 차이를 흡수) */
+  function drinkIdFromText(text) {
+    var t = String(text || '').replace(/\s+/g, '').replace(/[()\[\]{}·ㆍ]/g, '');
+    if (!t || t === '-' || t === '미선택' || t === '없음') return null;
+    for (var i = 0; i < DRINKS.length; i++) {
+      var key = DRINKS[i].form.replace(/\s+/g, '').replace(/[()\[\]{}·ㆍ]/g, '');
+      if (key === t) return DRINKS[i].id;
+    }
+    return null;
+  }
 
   var entries = [];          /* 화면 전체(시트 + 미반영 제출) · 이름별 최신 1건 */
   var serverEntries = [];    /* 시트에서 불러온 응답 */
   var pending = [];          /* 이 기기에서 제출했지만 시트에서 아직 확인되지 않은 것 */
-  var form = { name: '', bagel: null, cream: null };
+  var form = { name: '', bagel: null, cream: null, drink: null };
   var lastLoadedAt = null;
   var loading = true;
   var loadFailed = false;
@@ -1340,6 +1436,7 @@
           name: e.name.trim(),
           bagel: e.bagel,
           cream: e.cream,
+          drink: drinkById[e.drink] ? e.drink : null,
           at: e.at || new Date().toISOString()
         };
       });
@@ -1440,6 +1537,10 @@
     var iName = findCol('성함', 1);
     var iBagel = findCol('선택 1', 2);
     var iCream = findCol('선택 2', 3);
+    var iDrink = -1;
+    for (var i = 0; i < labels.length; i++) {
+      if (labels[i].indexOf('선택 3') !== -1 || labels[i].indexOf('음료') !== -1) { iDrink = i; break; }
+    }
 
     resp.table.rows.forEach(function (row, idx) {
       var cells = (row && row.c) ? row.c : [];
@@ -1454,12 +1555,15 @@
       CREAMS.forEach(function (c) { if (c.name === creamName) creamId = c.id; });
       if (!bagelId || !creamId) return;
 
+      var drinkId = iDrink >= 0 ? drinkIdFromText(cellText(cells[iDrink])) : null;
+
       var d = cellDate(cells[iTime]);
       out.push({
         id: 'srv-' + idx,
         name: name,
         bagel: bagelId,
         cream: creamId,
+        drink: drinkId,
         at: d ? d.toISOString() : '',
         ts: d ? d.getTime() : 0,
         source: 'sheet'
@@ -1477,6 +1581,7 @@
         name: p.name,
         bagel: p.bagel,
         cream: p.cream,
+        drink: p.drink || null,
         at: p.at,
         ts: new Date(p.at).getTime() || 0,
         source: 'pending'
@@ -1500,7 +1605,7 @@
       var pTs = new Date(p.at).getTime() || 0;
       return !serverEntries.some(function (s) {
         if (s.name !== p.name) return false;
-        if (s.ts >= pTs - 10 * 60 * 1000 && s.bagel === p.bagel && s.cream === p.cream) return true;
+        if (s.ts >= pTs - 10 * 60 * 1000 && s.bagel === p.bagel && s.cream === p.cream && (s.drink || null) === (p.drink || null)) return true;
         return s.ts > pTs;
       });
     });
@@ -1577,8 +1682,11 @@
     btn.innerHTML =
       '<span class="emoji" aria-hidden="true">' + item.emoji + '</span>' +
       '<span class="name"></span>' +
+      (item.temp ? '<span class="temp ' + (item.temp === '핫' ? 'hot' : 'ice') + '"></span>' : '') +
       '<span class="tick" aria-hidden="true">✓</span>';
     btn.querySelector('.name').textContent = item.name;
+    var tempEl = btn.querySelector('.temp');
+    if (tempEl) tempEl.textContent = item.temp;
     btn.addEventListener('click', function () {
       if (form[kind] === item.id) {
         form[kind] = null;
@@ -1595,8 +1703,10 @@
   function buildOptions() {
     var bg = $('bagelGrid');
     var cg = $('creamGrid');
+    var dg = $('drinkGrid');
     BAGELS.forEach(function (b) { bg.appendChild(optionButton(b, 'bagel')); });
     CREAMS.forEach(function (c) { cg.appendChild(optionButton(c, 'cream')); });
+    DRINKS.forEach(function (d) { dg.appendChild(optionButton(d, 'drink')); });
     syncOptionStates();
   }
 
@@ -1625,28 +1735,31 @@
     setPv($('pvName'), '성함', form.name.trim());
     setPv($('pvBagel'), '선택 1', form.bagel ? bagelById[form.bagel].name : '');
     setPv($('pvCream'), '선택 2', form.cream ? creamById[form.cream].name : '');
+    setPv($('pvDrink'), '음료', form.drink ? drinkText(form.drink) : '');
   }
 
   function updateSubmitState() {
     var name = form.name.trim();
     var btn = $('submitBtn');
     var hint = $('formHint');
-    var ready = !!name && !!form.bagel && !!form.cream;
+    var ready = !!name && !!form.bagel && !!form.cream && !!form.drink;
     btn.disabled = !ready;
 
     if (ready) {
       var dup = entries.some(function (e) { return e.name === name; });
       hint.textContent = dup
-        ? '이미 등록된 성함이에요 · 제출하면 마지막 선택으로 바뀜니다'
+        ? '이미 등록된 성함이에요 · 제출하면 마지막 선택으로 바뀝니다'
         : '준비됐어요 · ' + name + ' 선생님';
-    } else if (!name && !form.bagel && !form.cream) {
-      hint.textContent = '성함과 두 가지 선택을 모두 고르면 제출돼요';
+    } else if (!name && !form.bagel && !form.cream && !form.drink) {
+      hint.textContent = '성함과 세 가지 선택을 모두 고르면 제출돼요';
     } else if (!name) {
       hint.textContent = '성함을 입력해 주세요';
     } else if (!form.bagel) {
       hint.textContent = '선택 1에서 1개를 골라 주세요';
-    } else {
+    } else if (!form.cream) {
       hint.textContent = '선택 2에서 1개를 골라 주세요';
+    } else {
+      hint.textContent = '음료에서 1개를 골라 주세요';
     }
   }
 
@@ -1659,13 +1772,15 @@
     return n;
   }
 
-  function topOf(kind, list) {
+  function topOf(kind, list, labelFn) {
     var best = 0;
     var names = [];
+    var label = labelFn || function (id) { return id; };
     list.forEach(function (item) {
       var n = countFor(kind, item.id);
-      if (n > best) { best = n; names = [item.name]; }
-      else if (n === best && n > 0) { names.push(item.name); }
+      var nm = label(item.id) || item.name;
+      if (n > best) { best = n; names = [nm]; }
+      else if (n === best && n > 0) { names.push(nm); }
     });
     if (best === 0) return { value: '—', sub: '선택 없음', count: 0 };
     return {
@@ -1675,8 +1790,22 @@
     };
   }
 
+  function drinkShort(id) {
+    var d = drinkById[id];
+    return d ? d.name + ' ' + d.temp : id;
+  }
+
+  function countDrinks() {
+    var n = 0;
+    for (var i = 0; i < entries.length; i++) {
+      if (entries[i].drink) n++;
+    }
+    return n;
+  }
+
   function renderStats() {
     var total = entries.length;
+    var drinkCount = countDrinks();
     $('totalBadge').textContent = total + '명';
     $('peopleMeta').textContent = total + '명';
 
@@ -1686,20 +1815,26 @@
     } else if (total === 0) {
       $('kpiPeopleSub').textContent = loadFailed ? '전체 현황을 불러오지 못했어요' : '아직 응답이 없어요';
     } else {
-      $('kpiPeopleSub').textContent = '선택 1 ' + total + '개 · 선택 2 ' + total + '개';
+      $('kpiPeopleSub').textContent = '베이글 ' + total + ' · 크림 ' + total + ' · 음료 ' + drinkCount;
     }
 
     var tb = topOf('bagel', BAGELS);
     var tc = topOf('cream', CREAMS);
+    var td = topOf('drink', DRINKS, drinkShort);
     $('kpiBagel').textContent = tb.value;
     $('kpiBagelSub').textContent = tb.sub;
     $('kpiCream').textContent = tc.value;
     $('kpiCreamSub').textContent = tc.sub;
+    $('kpiDrink').textContent = td.value;
+    $('kpiDrinkSub').textContent = td.sub;
 
     renderTally('bagel', BAGELS, $('bagelTally'), '');
     renderTally('cream', CREAMS, $('creamTally'), ' c');
+    renderTally('drink', DRINKS, $('drinkTally'), ' d');
     $('bagelTotal').textContent = '총 ' + total + '개';
     $('creamTotal').textContent = '총 ' + total + '개';
+    $('drinkTotal').textContent = '총 ' + drinkCount + '개' +
+      (total - drinkCount > 0 ? ' · 미선택 ' + (total - drinkCount) : '');
   }
 
   function renderTally(kind, list, ul, cls) {
@@ -1716,6 +1851,12 @@
       var nameEl = document.createElement('div');
       nameEl.className = 'trow-name';
       nameEl.textContent = item.name;
+      if (item.temp) {
+        var tg = document.createElement('span');
+        tg.className = 'temp ' + (item.temp === '핫' ? 'hot' : 'ice');
+        tg.textContent = item.temp;
+        nameEl.appendChild(tg);
+      }
 
       var bar = document.createElement('span');
       bar.className = 'trow-bar' + cls;
@@ -1799,8 +1940,17 @@
       var cc = document.createElement('span');
       cc.className = 'chip c';
       cc.textContent = creamById[e.cream] ? creamById[e.cream].name : e.cream;
+      var cd = document.createElement('span');
+      if (e.drink && drinkById[e.drink]) {
+        cd.className = 'chip d';
+        cd.textContent = drinkText(e.drink);
+      } else {
+        cd.className = 'chip mut';
+        cd.textContent = '음료 미선택';
+      }
       chips.appendChild(cb);
       chips.appendChild(cc);
+      chips.appendChild(cd);
       if (e.source === 'pending') {
         var cw = document.createElement('span');
         cw.className = 'chip w';
@@ -1826,11 +1976,12 @@
   /* ---------- 제출 ---------- */
   var sending = false;
 
-  function buildFormBody(sendName, bagelName, creamName) {
+  function buildFormBody(sendName, bagelName, creamName, drinkName) {
     var body = new URLSearchParams();
     body.append(ENTRY.name, sendName);
     body.append(ENTRY.bagel, bagelName);
     body.append(ENTRY.cream, creamName);
+    body.append(ENTRY.drink, drinkName);
     return body;
   }
 
@@ -1881,8 +2032,8 @@
     });
   }
 
-  function sendToGoogleForm(sendName, bagelName, creamName) {
-    var body = buildFormBody(sendName, bagelName, creamName);
+  function sendToGoogleForm(sendName, bagelName, creamName, drinkName) {
+    var body = buildFormBody(sendName, bagelName, creamName, drinkName);
 
     if (typeof window.fetch === 'function') {
       return window.fetch(FORM_POST_URL, {
@@ -1897,7 +2048,8 @@
         return sendViaHiddenForm([
           [ENTRY.name, sendName],
           [ENTRY.bagel, bagelName],
-          [ENTRY.cream, creamName]
+          [ENTRY.cream, creamName],
+          [ENTRY.drink, drinkName]
         ]);
       });
     }
@@ -1905,7 +2057,8 @@
     return sendViaHiddenForm([
       [ENTRY.name, sendName],
       [ENTRY.bagel, bagelName],
-      [ENTRY.cream, creamName]
+      [ENTRY.cream, creamName],
+      [ENTRY.drink, drinkName]
     ]);
   }
 
@@ -1924,7 +2077,7 @@
   }
 
   function resetForm() {
-    form = { name: '', bagel: null, cream: null };
+    form = { name: '', bagel: null, cream: null, drink: null };
     $('nameInput').value = '';
     syncOptionStates();
     renderPreview();
@@ -1942,26 +2095,28 @@
 
     var name = form.name.trim().replace(/\s+/g, ' ');
     if (!name) { $('nameInput').focus(); updateSubmitState(); return; }
-    if (!form.bagel || !form.cream) { updateSubmitState(); return; }
+    if (!form.bagel || !form.cream || !form.drink) { updateSubmitState(); return; }
 
     var bagelId = form.bagel;
     var creamId = form.cream;
+    var drinkId = form.drink;
     var bagelName = bagelById[bagelId].name;
     var creamName = creamById[creamId].name;
+    var drinkName = drinkById[drinkId].form;
 
     setSending(true);
 
     /* 같은 이름의 이전 미반영 제출은 대체 */
-    var item = { id: newId(), name: name, bagel: bagelId, cream: creamId, at: new Date().toISOString() };
+    var item = { id: newId(), name: name, bagel: bagelId, cream: creamId, drink: drinkId, at: new Date().toISOString() };
     pending = pending.filter(function (p) { return p.name !== name; });
     pending.push(item);
     savePending();
     mergeEntries();
     renderAll();
 
-    sendToGoogleForm(name, bagelName, creamName).then(function (ok) {
+    sendToGoogleForm(name, bagelName, creamName, drinkName).then(function (ok) {
       if (ok) {
-        toast('제출 완료! ' + name + ' · ' + bagelName + ' + ' + creamName);
+        toast('제출 완료! ' + name + ' · ' + bagelName + ' + ' + creamName + ' + ' + drinkName);
       } else {
         toast('이 화면에는 남겼어요 · 전송 확인은 다시 시도할게요');
       }
@@ -1991,7 +2146,7 @@
     lines.push('');
     lines.push('📅 일정 : ' + EVENT_DATE);
     lines.push('📍 장소 : ' + EVENT_PLACE);
-    lines.push('🛒 간식 : ' + SHOP + ' (1인 택2)');
+    lines.push('🛒 간식 : ' + SHOP + ' (1인 택3 · 베이글 + 크림 + 음료)');
     lines.push('');
     lines.push('━━━━━━━━━━━━━━');
     lines.push('');
@@ -2005,6 +2160,11 @@
       lines.push('· ' + c.name + ' ' + countFor('cream', c.id));
     });
     lines.push('');
+    lines.push('▪ 음료  (총 ' + countDrinks() + '개)');
+    DRINKS.forEach(function (d) {
+      lines.push('· ' + d.name + ' (' + d.temp + ') ' + countFor('drink', d.id));
+    });
+    lines.push('');
     lines.push('━━━━━━━━━━━━━━');
     lines.push('');
 
@@ -2015,7 +2175,8 @@
       entries.forEach(function (e, i) {
         var bn = bagelById[e.bagel] ? bagelById[e.bagel].name : e.bagel;
         var cn = creamById[e.cream] ? creamById[e.cream].name : e.cream;
-        lines.push((i + 1) + '. ' + e.name + ' — ' + bn + ' + ' + cn);
+        var dn = e.drink && drinkById[e.drink] ? drinkText(e.drink) : '음료 미선택';
+        lines.push((i + 1) + '. ' + e.name + ' — ' + bn + ' + ' + cn + ' + ' + dn);
       });
     }
 
