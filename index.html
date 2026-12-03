@@ -532,7 +532,16 @@
     vertical-align: 1px;
   }
 
-  #drinkGrid { grid-template-columns: repeat(auto-fit, minmax(178px, 1fr)); }
+  .opt[aria-pressed="true"] .temp.hot { background: rgba(240, 180, 84, 0.26); }
+  .opt[aria-pressed="true"] .temp.ice { background: rgba(59, 130, 246, 0.2); }
+
+  .opt .name .nm { display: block; }
+  .opt .name .temp {
+    display: inline-block;
+    margin-top: 3px;
+  }
+
+  #drinkGrid { grid-template-columns: repeat(auto-fit, minmax(162px, 1fr)); }
 
   .opt[aria-pressed="true"] {
     border-color: var(--accent);
@@ -1682,11 +1691,21 @@
     btn.innerHTML =
       '<span class="emoji" aria-hidden="true">' + item.emoji + '</span>' +
       '<span class="name"></span>' +
-      (item.temp ? '<span class="temp ' + (item.temp === '핫' ? 'hot' : 'ice') + '"></span>' : '') +
       '<span class="tick" aria-hidden="true">✓</span>';
-    btn.querySelector('.name').textContent = item.name;
-    var tempEl = btn.querySelector('.temp');
-    if (tempEl) tempEl.textContent = item.temp;
+    var nameEl = btn.querySelector('.name');
+    if (item.temp) {
+      var nm = document.createElement('span');
+      nm.className = 'nm';
+      nm.textContent = item.name;
+      var tp = document.createElement('span');
+      tp.className = 'temp ' + (item.temp === '핫' ? 'hot' : 'ice');
+      tp.textContent = item.temp;
+      nameEl.appendChild(nm);
+      nameEl.appendChild(tp);
+      btn.setAttribute('aria-label', item.name + ' ' + item.temp);
+    } else {
+      nameEl.textContent = item.name;
+    }
     btn.addEventListener('click', function () {
       if (form[kind] === item.id) {
         form[kind] = null;
