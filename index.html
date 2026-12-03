@@ -1775,7 +1775,7 @@
   function topOf(kind, list, labelFn) {
     var best = 0;
     var names = [];
-    var label = labelFn || function (id) { return id; };
+    var label = labelFn || function () { return ''; };
     list.forEach(function (item) {
       var n = countFor(kind, item.id);
       var nm = label(item.id) || item.name;
