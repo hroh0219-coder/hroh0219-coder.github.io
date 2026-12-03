@@ -6,11 +6,25 @@
 <title>모바일 확인용 (임시)</title>
 <style>
   html,body{margin:0;padding:0;background:#e9e6f2;font-family:-apple-system,sans-serif}
-  .phone{width:390px;height:820px;margin:10px auto;border-radius:24px;overflow:hidden;background:#fff;box-shadow:0 8px 24px rgba(0,0,0,.25)}
-  iframe{width:390px;height:820px;border:0;display:block}
+  .row{display:flex;gap:12px;justify-content:center;padding:8px}
+  .phone{width:390px;height:462px;border-radius:18px;overflow:hidden;background:#fff;box-shadow:0 6px 18px rgba(0,0,0,.22)}
+  iframe{width:390px;height:462px;border:0;display:block}
 </style>
 </head>
 <body>
-<div class="phone"><iframe src="https://hroh0219-coder.github.io/?mv=1" title="모바일 미리보기"></iframe></div>
+<div class="row">
+  <div class="phone"><iframe id="fa" title="위쪽"></iframe></div>
+  <div class="phone"><iframe id="fb" title="아래쪽"></iframe></div>
+</div>
+<script>
+  var base = 'https://hroh0219-coder.github.io/?mv=1';
+  function paint() {
+    var h = location.hash.replace('#', '') || 'drinkGrid';
+    document.getElementById('fa').src = base;
+    document.getElementById('fb').src = base + '#' + h;
+  }
+  window.addEventListener('hashchange', paint);
+  paint();
+</script>
 </body>
 </html>
