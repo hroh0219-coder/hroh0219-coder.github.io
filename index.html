@@ -1087,7 +1087,11 @@
     letter-spacing: -0.01em;
   }
 
-  .restore-note .r-desc { margin-top: 2px; overflow-wrap: anywhere; }
+  .restore-note .r-desc {
+    margin-top: 2px;
+    word-break: keep-all;
+    overflow-wrap: break-word;
+  }
   .restore-note .r-desc b { color: var(--text); font-weight: 700; }
 
   .restore-note .r-reset {
