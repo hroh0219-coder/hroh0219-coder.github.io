@@ -1060,6 +1060,100 @@
     background: rgba(226, 154, 46, 0.1);
   }
 
+  /* ---------- 기존 선택 불러오기 안내 ---------- */
+  .restore-note {
+    display: flex;
+    align-items: flex-start;
+    gap: 9px;
+    margin-top: 10px;
+    padding: 10px 12px;
+    border-radius: 11px;
+    border: 1px solid rgba(18, 185, 129, 0.42);
+    background: rgba(18, 185, 129, 0.1);
+    color: var(--text-2);
+    font-size: 12.5px;
+    line-height: 1.5;
+  }
+
+  .restore-note[hidden] { display: none; }
+
+  .restore-note .r-ico { flex: none; font-size: 14px; line-height: 1.35; }
+
+  .restore-note .r-body { flex: 1; min-width: 0; }
+
+  .restore-note .r-title {
+    font-weight: 800;
+    color: var(--text);
+    letter-spacing: -0.01em;
+  }
+
+  .restore-note .r-desc { margin-top: 2px; overflow-wrap: anywhere; }
+  .restore-note .r-desc b { color: var(--text); font-weight: 700; }
+
+  .restore-note .r-reset {
+    flex: none;
+    padding: 5px 9px;
+    border-radius: 8px;
+    border: 1px solid var(--border-strong);
+    background: var(--card);
+    color: var(--text-2);
+    font-size: 11.5px;
+    font-weight: 700;
+    cursor: pointer;
+    transition: border-color 0.16s, color 0.16s;
+  }
+
+  .restore-note .r-reset:hover { border-color: var(--accent); color: var(--accent); }
+
+  [data-theme="dark"] .restore-note {
+    border-color: rgba(52, 211, 153, 0.42);
+    background: rgba(52, 211, 153, 0.12);
+  }
+
+  .people-tip {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    margin: -2px 0 10px;
+    font-size: 12px;
+    color: var(--muted);
+    font-weight: 500;
+  }
+
+  .people-tip[hidden] { display: none; }
+
+  .person.person-click {
+    cursor: pointer;
+    transition: border-color 0.16s, background 0.16s, box-shadow 0.16s;
+  }
+
+  .person.person-click:hover {
+    border-color: var(--accent);
+    background: var(--accent-soft);
+  }
+
+  .person.person-click:focus-visible {
+    outline: none;
+    border-color: var(--accent);
+    box-shadow: 0 0 0 3px rgba(109, 74, 255, 0.18);
+  }
+
+  .person .person-pick {
+    flex: none;
+    align-self: center;
+    font-size: 11px;
+    font-weight: 700;
+    color: var(--muted);
+  }
+
+  .person.person-click:hover .person-pick { color: var(--accent); }
+
+  @media (max-width: 760px) {
+    .restore-note { flex-wrap: wrap; }
+    .restore-note .r-body { flex-basis: calc(100% - 24px); }
+    .restore-note .r-reset { margin-left: 23px; }
+  }
+
   /* ---------- 반응형 ---------- */
   @media (max-width: 760px) {
     .wrap { padding: 0 16px; }
@@ -1201,6 +1295,15 @@
              maxlength="20" autocomplete="off" enterkeyhint="done" aria-label="선생님 성함">
     </div>
 
+    <div class="restore-note" id="restoreNote" hidden>
+      <span class="r-ico" aria-hidden="true">✅</span>
+      <div class="r-body">
+        <div class="r-title" id="restoreTitle">기존 선택을 불러왔어요</div>
+        <div class="r-desc" id="restoreDesc">베이글·크림치즈는 그대로 두고 음료만 고르고 제출하시면 돼요.</div>
+      </div>
+      <button class="r-reset" id="restoreReset" type="button">다시 고르기</button>
+    </div>
+
     <div class="step">
       <div class="step-head">
         <span class="step-no">1</span>
@@ -1283,6 +1386,7 @@
       <h3>참여자별 선택</h3>
       <span class="people-meta" id="peopleMeta">0명</span>
     </div>
+    <p class="people-tip" id="peopleTip" hidden>👆 <span>내 이름을 누르면 기존 베이글·크림치즈가 자동으로 채워져요</span></p>
     <div class="people-list" id="peopleList"></div>
 
     <div class="result-actions">
@@ -1399,6 +1503,8 @@
   var serverEntries = [];    /* 시트에서 불러온 응답 */
   var pending = [];          /* 이 기기에서 제출했지만 시트에서 아직 확인되지 않은 것 */
   var form = { name: '', bagel: null, cream: null, drink: null };
+  var appliedKey = null;   /* 기존 선택을 자동으로 채운 성함 키 */
+  var skipKey = null;      /* '다시 고르기'를 누른 성함 키 — 같은 이름으로는 다시 채우지 않음 */
   var lastLoadedAt = null;
   var loading = true;
   var loadFailed = false;
@@ -1417,6 +1523,21 @@
     var d = new Date(iso);
     if (isNaN(d.getTime())) return '';
     return (d.getMonth() + 1) + '/' + d.getDate() + ' ' + fmtTime(d);
+  }
+
+  /* 성함 비교용 키 : 앞뒤·중간 공백 제거 + 소문자 */
+  function nameKey(s) {
+    return String(s || '').replace(/\s+/g, '').toLowerCase();
+  }
+
+  /* 이름으로 현황에서 기존 응답 찾기 */
+  function findEntryByName(raw) {
+    var key = nameKey(raw);
+    if (!key) return null;
+    for (var i = 0; i < entries.length; i++) {
+      if (nameKey(entries[i].name) === key) return entries[i];
+    }
+    return null;
   }
 
   function newId() {
@@ -1647,6 +1768,7 @@
       lastLoadedAt = new Date();
       reconcilePending();
       mergeEntries();
+      restoreByName();
       renderAll();
       renderLoadState();
       return true;
@@ -1658,6 +1780,83 @@
       renderLoadState();
       return false;
     });
+  }
+
+  /* ---------- 기존 선택 불러오기 ---------- */
+  function showRestoreNote(entry) {
+    var box = $('restoreNote');
+    if (!box) return;
+    var bn = bagelById[entry.bagel] ? bagelById[entry.bagel].name : entry.bagel;
+    var cn = creamById[entry.cream] ? creamById[entry.cream].name : entry.cream;
+    $('restoreTitle').textContent = entry.name + ' 선생님, 기존 선택을 불러왔어요';
+    $('restoreDesc').innerHTML = '베이글 <b>' + bn + '</b> · 크림치즈 <b>' + cn + '</b> 그대로 두고 <b>음료만</b> 고르고 제출하시면 돼요.';
+    box.hidden = false;
+  }
+
+  function hideRestoreNote() {
+    var box = $('restoreNote');
+    if (box) box.hidden = true;
+  }
+
+  /* 성함이 기존 응답자와 일치하면 베이글·크림치즈를 자동으로 채운다.
+     같은 이름에 한 번 채운 뒤에는 사용자가 직접 바꾼 값을 덮어쓰지 않는다. */
+  function restoreByName() {
+    var key = nameKey(form.name);
+    if (!key) {
+      appliedKey = null;
+      skipKey = null;
+      hideRestoreNote();
+      return false;
+    }
+    if (skipKey && skipKey === key) {
+      appliedKey = key;
+      hideRestoreNote();
+      return false;
+    }
+    if (appliedKey && appliedKey !== key) skipKey = null;
+
+    var hit = findEntryByName(form.name);
+    if (!hit) {
+      if (appliedKey) hideRestoreNote();
+      appliedKey = null;
+      return false;
+    }
+
+    if (appliedKey === key) {
+      showRestoreNote(hit);
+      return true;
+    }
+
+    appliedKey = key;
+    form.bagel = hit.bagel;
+    form.cream = hit.cream;
+    syncOptionStates();
+    renderPreview();
+    updateSubmitState();
+    showRestoreNote(hit);
+    return true;
+  }
+
+  /* 현황 목록에서 이름을 눌렀을 때 : 성함 + 베이글 + 크림치즈만 채우고 음료는 새로 고르게 */
+  function loadPerson(entry) {
+    form.name = entry.name;
+    $('nameInput').value = entry.name;
+    form.bagel = entry.bagel;
+    form.cream = entry.cream;
+    form.drink = null;
+    appliedKey = nameKey(entry.name);
+    skipKey = null;
+    syncOptionStates();
+    renderPreview();
+    updateSubmitState();
+    showRestoreNote(entry);
+    toast(entry.name + ' 선생님의 기존 선택을 불러왔어요 · 음료만 고르세요');
+
+    var card = document.querySelector('.form-card');
+    if (card && card.scrollIntoView) {
+      try { card.scrollIntoView({ behavior: 'smooth', block: 'start' }); }
+      catch (e) { card.scrollIntoView(); }
+    }
   }
 
   function renderLoadState() {
@@ -1773,7 +1972,8 @@
     btn.disabled = !ready;
 
     if (ready) {
-      var dup = entries.some(function (e) { return e.name === name; });
+      var key = nameKey(name);
+      var dup = entries.some(function (e) { return nameKey(e.name) === key; });
       hint.textContent = dup
         ? '이미 등록된 성함이에요 · 제출하면 마지막 선택으로 바뀝니다'
         : '준비됐어요 · ' + name + ' 선생님';
@@ -1909,6 +2109,9 @@
     var box = $('peopleList');
     box.innerHTML = '';
 
+    var tip = $('peopleTip');
+    if (tip) tip.hidden = entries.length === 0;
+
     if (entries.length === 0) {
       var empty = document.createElement('div');
       empty.className = 'empty';
@@ -1938,7 +2141,17 @@
     order.forEach(function (row) {
       var e = row.e;
       var el = document.createElement('div');
-      el.className = 'person';
+      el.className = 'person person-click';
+      el.setAttribute('role', 'button');
+      el.tabIndex = 0;
+      el.title = e.name + ' 선생님의 기존 선택 불러오기';
+      (function (item) {
+        function pick() { loadPerson(item); }
+        el.addEventListener('click', pick);
+        el.addEventListener('keydown', function (ev) {
+          if (ev.key === 'Enter' || ev.key === ' ') { ev.preventDefault(); pick(); }
+        });
+      })(e);
 
       var no = document.createElement('span');
       no.className = 'person-no';
@@ -1988,8 +2201,14 @@
       main.appendChild(top);
       main.appendChild(chips);
 
+      var pickLabel = document.createElement('span');
+      pickLabel.className = 'person-pick';
+      pickLabel.setAttribute('aria-hidden', 'true');
+      pickLabel.textContent = '불러오기';
+
       el.appendChild(no);
       el.appendChild(main);
+      el.appendChild(pickLabel);
       box.appendChild(el);
     });
   }
@@ -2105,6 +2324,9 @@
 
   function resetForm() {
     form = { name: '', bagel: null, cream: null, drink: null };
+    appliedKey = null;
+    skipKey = null;
+    hideRestoreNote();
     $('nameInput').value = '';
     syncOptionStates();
     renderPreview();
@@ -2321,8 +2543,23 @@
 
     $('nameInput').addEventListener('input', function (ev) {
       form.name = ev.target.value;
+      var restored = restoreByName();
+      if (!restored) {
+        renderPreview();
+        updateSubmitState();
+      }
+    });
+
+    $('restoreReset').addEventListener('click', function () {
+      skipKey = nameKey(form.name);
+      appliedKey = nameKey(form.name);
+      form.bagel = null;
+      form.cream = null;
+      syncOptionStates();
       renderPreview();
       updateSubmitState();
+      hideRestoreNote();
+      toast('베이글·크림치즈를 직접 고를 수 있어요');
     });
 
     $('nameInput').addEventListener('keydown', function (ev) {
