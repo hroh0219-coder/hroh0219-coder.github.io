@@ -719,7 +719,7 @@
 'use strict';
 
 /* ════════════════ 기본 데이터 ════════════════ */
-var DATA_VERSION = 20;
+var DATA_VERSION = 21;
 var LS_KEY = 'harim-campaign-dashboard';
 var THEME_KEY = 'harim-review-theme';
 var BLOG_URL = 'https://blog.naver.com/serenaoh92';
@@ -769,6 +769,24 @@ var DEFAULT_CAMPAIGNS = [
   },
 
   /* ── 발표 대기 (신청중) ──────────────────── */
+  {
+    id: 'rn-1580143', site: '리뷰노트', type: '방문형', status: '발표대기',
+    title: '미미담 여의도브라이튼점', code: '#1580143',
+    published: '2026-12-17', applyDeadline: '2026-12-16',
+    visit: null, visitTime: '', deadline: '2026-12-30',
+    ratio: '23/10', reward: '곱창전골(중) / 소고기만두전골(중) / 서울식 불고기(2인) 택1',
+    address: '서울 영등포구 국제금융로 39 브라이튼 스퀘어 지하1층 b112호', manager: '',
+    memo: '12/6 12:13 신청 완료 · 모집 10명 · 신청 22→23명\n신청 12/6~12/16 · 발표 12/17(목) · 체험 12/17~12/30 · 리뷰마감 12/30\n체험 가능 평일 17:00~19:00 · 주말은 시간 제한 없음 · 당일 예약·방문 불가 · 방문 며칠 전 연락\n제목 앞에 "여의도 맛집" 기재 · 내용에 가성비·맛·직장인·점심 자연스럽게 · 네이버 플레이스 연동 필수\n11/20 같은 매장 이전 회차 미선정 이력 있음',
+    link: 'https://www.reviewnote.co.kr/campaigns/1580143',
+    missions: [
+      M('키워드: 여의도 맛집 · 여의도 점심 맛집 · 여의도 전골 맛집'),
+      M('사진 15장 이상'),
+      M('본문 1,000자 이상'),
+      M('지도 첨부'),
+      M('동영상 또는 GIF'),
+      M('공정위 표기')
+    ]
+  },
   {
     id: 'rv-1442769', site: '레뷰', type: '방문형', status: '발표대기',
     title: '우니도 더현대서울', code: '#1442769',
