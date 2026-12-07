@@ -719,7 +719,7 @@
 'use strict';
 
 /* ════════════════ 기본 데이터 ════════════════ */
-var DATA_VERSION = 22;
+var DATA_VERSION = 23;
 var LS_KEY = 'harim-campaign-dashboard';
 var THEME_KEY = 'harim-review-theme';
 var BLOG_URL = 'https://blog.naver.com/serenaoh92';
@@ -774,7 +774,7 @@ var DEFAULT_CAMPAIGNS = [
     title: '미미담 여의도브라이튼점', code: '#1580143',
     published: '2026-12-17', applyDeadline: '2026-12-16',
     visit: null, visitTime: '', deadline: '2026-12-30',
-    ratio: '39/10', reward: '곱창전골(중) / 소고기만두전골(중) / 서울식 불고기(2인) 택1',
+    ratio: '82/10', reward: '곱창전골(중) / 소고기만두전골(중) / 서울식 불고기(2인) 택1',
     address: '서울 영등포구 국제금융로 39 브라이튼 스퀘어 지하1층 b112호', manager: '',
     memo: '12/6 12:13 신청 완료 · 모집 10명 · 신청 22→23명\n신청 12/6~12/16 · 발표 12/17(목) · 체험 12/17~12/30 · 리뷰마감 12/30\n체험 가능 평일 17:00~19:00 · 주말은 시간 제한 없음 · 당일 예약·방문 불가 · 방문 며칠 전 연락\n제목 앞에 "여의도 맛집" 기재 · 내용에 가성비·맛·직장인·점심 자연스럽게 · 네이버 플레이스 연동 필수\n11/20 같은 매장 이전 회차 미선정 이력 있음',
     link: 'https://www.reviewnote.co.kr/campaigns/1580143',
@@ -798,21 +798,26 @@ var DEFAULT_CAMPAIGNS = [
     link: 'https://www.revu.net/campaign/1442769', missions: []
   },
   {
-    id: 'pb-whattheburger', site: '포블로그', type: '방문형', status: '발표대기',
+    id: 'pb-whattheburger', site: '포블로그', type: '방문형', status: '선정',
     title: '왓더버거 여의도점', code: '12차',
     published: '2026-12-07', applyDeadline: '2026-12-07',
     visit: null, visitTime: '', deadline: '2026-12-20',
-    ratio: '17/5', reward: '2만원 식사권 (런치 제외·포장 불가)',
-    address: '', manager: '',
-    memo: '11/30 11:20 신청 완료 · 모집 11/25~12/7 · 발표 12/7 · 체험·리뷰 12/8~12/20\n하루 전 예약 필수 · 이용 13~17시 / 20~21시 · 런치 제외·포장 불가',
-    link: 'https://4blog.net/campaign/401274/', missions: []
+    ratio: '34/5', reward: '2만원 식사권 (런치 제외·포장 불가)',
+    address: '서울 영등포구 국제금융로 86 1층 129호 (더현대서울·여의나루 인근)', manager: '',
+    memo: '11/30 11:20 신청 → 12/7 선정 발표 · 신청 34명/모집 5명 (참여중 1건으로 이동 확인)\n체험·리뷰 12/8~12/20 · 하루 전 예약 필수 · 이용 13:00~17:00 / 20:00~21:00 (라스트오더 20:30)\n런치 메뉴 제외 · 포장 불가 · 예약 시 포블로그 닉네임(하리뭉)·전화번호로 예약\n매장에서 이용권 사용처리 필수(미사용 시 패널티) · 영업 10:30~21:00',
+    link: 'https://4blog.net/campaign/401274/',
+    missions: [
+      M('제목에 키워드 1개 (여의도맛집 · 국회의사당역맛집 · 여의도역맛집 · 여의도더현대맛집 · 더현대서울맛집)'),
+      M('업체명 검색해 지도등록'),
+      M('협찬 배너 본문 최상단')
+    ]
   },
   {
     id: 'rv-1447125', site: '레뷰', type: '방문형', status: '발표대기',
     title: '서울크루즈_12월8일', code: '#1447125',
     published: '2026-12-07', applyDeadline: '2026-12-06',
     visit: null, visitTime: '', deadline: '2026-12-10',
-    ratio: '99/20', reward: '스페셜 불꽃크루즈 120분 코스 2인 (추가 대인 49,000원·소인 39,000원)',
+    ratio: '98/20', reward: '스페셜 불꽃크루즈 120분 코스 2인 (추가 대인 49,000원·소인 39,000원)',
     address: '서울 영등포구 여의도한강공원길 231 (여의도2·3주차장)', manager: '02-784-5554 / 1551-1132',
     memo: '12/2 11:24 신청 완료 · [2인] 1인 체험 불가 · 모집 20명 · 지원 3명\n신청 12/2~12/6 · 발표 12/7(월) · 콘텐츠 등록 12/8~12/10 · 리뷰마감 12/10(연장 불가)\n체험 12/8(화) 18:00 출항 · 17:00~17:30까지 승선장소 도착 필수\n추가금 대인 49,000원 / 소인 39,000원 · 선정일 당일 해피콜 수신 필수\n주차비 미제공(여의도 2·3주차장)',
     link: 'https://www.revu.net/campaign/1447125',
@@ -829,7 +834,7 @@ var DEFAULT_CAMPAIGNS = [
     title: '미조리 여의도', code: '#1566663',
     published: '2026-12-08', applyDeadline: '2026-12-07',
     visit: null, visitTime: '', deadline: '2026-12-21',
-    ratio: '431/2', reward: '오마카세 2인 (추가·주류 별도)',
+    ratio: '481/2', reward: '오마카세 2인 (추가·주류 별도)',
     address: '', manager: '',
     memo: '11/30 11:17 신청 완료 · 모집 2명 · 지원 203명\n신청 11/27~12/7 · 발표 12/8 · 체험 12/8~12/21 · 리뷰마감 12/21\n월~금 17:30~20:30 · 당일 예약 불가',
     link: 'https://www.reviewnote.co.kr/campaigns/1566663', missions: []
@@ -839,7 +844,7 @@ var DEFAULT_CAMPAIGNS = [
     title: '본보야지', code: '#1444886',
     published: '2026-12-08', applyDeadline: '2026-12-07',
     visit: null, visitTime: '', deadline: '2026-12-22',
-    ratio: '362/8', reward: '2인 7만원 식사권 · 피자 1종 필수',
+    ratio: '406/8', reward: '2인 7만원 식사권 · 피자 1종 필수',
     address: '서울 영등포구 국제금융로2길 7 (한주빌딩)', manager: '',
     memo: '12/1 11:24 신청 완료 · [2인 제한] 7만원 식사권 · 피자 1종 필수 주문 · 피자 제외 시 1인 체험 불가\n신청 11.30~12.07 · 발표 12.08 · 등록 12.09~12.22 · 결과 발표 12.24\n방문 월~금 17:00~20:00 / 토~일 11:30~20:00 · 하루 전 전화 예약 필수 · 3시간 무료주차\n미션 키워드(+필수 `더현대서울맛집`) · 1,000자 · 사진 15장 · 동영상 15초 · 지도',
     link: 'https://www.revu.net/campaign/1444886', missions: []
@@ -859,7 +864,7 @@ var DEFAULT_CAMPAIGNS = [
     title: '차이나플레인 전경련점', code: '#1445136',
     published: '2026-12-10', applyDeadline: null,
     visit: null, visitTime: '', deadline: null,
-    ratio: '418/3', reward: '성인 2인 7만원 이용권',
+    ratio: '438/3', reward: '성인 2인 7만원 이용권',
     address: '', manager: '',
     memo: '12/1 11:24 신청 완료 · [성인 2인] 7만원 이용권 · 모집 3명 · 지원 177명\n발표 12/10 · 체험 12/14부터\n12:30 이후 이용 · 유아 1명 동반 가능',
     link: 'https://www.revu.net/campaign/1445136', missions: []
@@ -887,7 +892,7 @@ var DEFAULT_CAMPAIGNS = [
     title: '잼있는 농부생활 생딸기 딸기청 600g', code: '#1580224',
     published: '2026-12-10', applyDeadline: '2026-12-09',
     visit: null, visitTime: '', deadline: '2026-12-23',
-    ratio: '746/10', reward: '딸기청 600g + 10,000P',
+    ratio: '805/10', reward: '딸기청 600g + 10,000P',
     address: '프로필 배송지로 발송 (여의나루로 126 목화아파트)', manager: '',
     memo: '12/2 11:24 신청 완료 · 모집 10명 · 지원 67명\n신청 12/2~12/9 · 발표 12/10(목) · 배송·체험 12/10~12/23 · 리뷰마감 12/23\n프로필에 등록된 주소(07338, 여의나루로 126 목화아파트 1동 308호)로 발송\n채널 블로그+클립 · 블로그 제목에 잼있는농부생활 미포함 · 사진 30장 이상 촬영',
     link: 'https://www.reviewnote.co.kr/campaigns/1580224',
@@ -906,7 +911,7 @@ var DEFAULT_CAMPAIGNS = [
     title: '락희안 더 다이닝 여의도점', code: '#1569739',
     published: '2026-12-11', applyDeadline: '2026-12-10',
     visit: null, visitTime: '', deadline: '2026-12-24',
-    ratio: '100/5', reward: '6만원 자유이용권 + 필수 3종 주문',
+    ratio: '104/5', reward: '6만원 자유이용권 + 필수 3종 주문',
     address: '서울 영등포구 여의대로 70 ONE CENTINEL 2층 208호', manager: '',
     memo: '12/2 11:22 신청 완료 · 모집 5명 · 지원 48명\n신청 11/30~12/10 · 발표 12/11(금) · 체험 12/11~12/24 · 리뷰마감 12/24\n체험 가능 월~금 17:00~18:30만 (주말 불가) · 매장 전화 예약 필수 · 당일 예약 불가\n필수 주문: 요리(어향가지새우/대파꿔바로우/전복누룽지탕 택1) + 딤섬(부추교자/샤오마이/하가우 택1) + 식사(항정고추간짜장/양지차돌짬뽕 택1)',
     link: 'https://www.reviewnote.co.kr/campaigns/1569739',
@@ -924,7 +929,7 @@ var DEFAULT_CAMPAIGNS = [
     title: '기장국보미역 여의도점', code: '#1572623',
     published: '2026-12-12', applyDeadline: '2026-12-11',
     visit: null, visitTime: '', deadline: '2026-12-25',
-    ratio: '57/20', reward: '2인 반주상 45,000원 상당',
+    ratio: '61/20', reward: '2인 반주상 45,000원 상당',
     address: '서울 영등포구 의사당대로 127 롯데캐슬엠파이어 지하1층 B-010호', manager: '',
     memo: '12/2 11:20 신청 완료 · 모집 20명 · 지원 20명(마감)\n신청 12/1~12/11 · 발표 12/12(토) · 체험 12/12~12/25 · 리뷰마감 12/25\n체험 가능 월~일 17:00~20:30 (브레이크 15~17시) · 당일 예약·방문 가능\n2인 반주상(술국·새우미나리전·냉수육·주류) · 제공 금액 초과 주문 시 추가 부담',
     link: 'https://www.reviewnote.co.kr/campaigns/1572623',
@@ -994,7 +999,7 @@ var DEFAULT_CAMPAIGNS = [
     title: '복호두 여의도점', code: '#1576443',
     published: '2026-12-15', applyDeadline: '2026-12-14',
     visit: null, visitTime: '', deadline: '2026-12-28',
-    ratio: '123/10', reward: '멜팅 스노우볼 16개입 1BOX + 팥/앙 답례품용 8개입 1BOX (포장)',
+    ratio: '145/10', reward: '멜팅 스노우볼 16개입 1BOX + 팥/앙 답례품용 8개입 1BOX (포장)',
     address: '서울 영등포구 여의도동 44-32 108호', manager: '',
     memo: '12/5 11:40 신청 완료 · 모집 10명 · 신청 78명\n신청 12/4~12/14 · 발표 12/15(화) · 체험 12/15~12/28 · 리뷰마감 12/28\n체험 가능 월~토 10:00~20:00 · 일요일·당일 예약/방문 불가 · 방문 후 포장\n본문+헤드라인에 지명 필수 · 예약 문의 시 "[리뷰노트 체험단으로 선정된 000입니다! 날짜/시간에 방문 가능할까요?]" \n매장 방문 시 "무이" 체험단이라고 다시 말할 것 · 해시태그 5~7개 이상(지역 시·구·동 + 디저트·간식·선물·답례품·기업·결혼·돌잔치·단체·어린이집·조의·상견례 등)\nAI 생성 식품 이미지·타지역 언급 금지',
     link: 'https://www.reviewnote.co.kr/campaigns/1576443',
@@ -1013,7 +1018,7 @@ var DEFAULT_CAMPAIGNS = [
     title: '골수 여의도점 주말판', code: '#1577572',
     published: '2026-12-14', applyDeadline: '2026-12-13',
     visit: null, visitTime: '', deadline: '2026-12-27',
-    ratio: '12/20', reward: '4만원 식사권 (초과분 본인 부담·현장 결제)',
+    ratio: '13/20', reward: '4만원 식사권 (초과분 본인 부담·현장 결제)',
     address: '서울 영등포구 여의도동 23-2 2층', manager: '',
     memo: '12/4 11:56 신청 완료 · 모집 20명 · 신청 7명(경쟁률 낮음)\n신청 12/3~12/13 · 발표 12/14(월) · 체험 12/14~12/27 · 리뷰마감 12/27\n체험 가능 토·일 11:30~17:30 · 당일 예약·방문 불가 · 3~5일 전 예약 필수\n을지로 골수 감성의 감자탕·뼈구이 전문점 (나주 돌미나리 뼈수육전골·골수 감자탕·뼈해장국 등)',
     link: 'https://www.reviewnote.co.kr/campaigns/1577572',
