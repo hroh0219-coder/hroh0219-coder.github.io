@@ -748,7 +748,7 @@
 'use strict';
 
 /* ════════════════ 기본 데이터 ════════════════ */
-var DATA_VERSION = 39;
+var DATA_VERSION = 40;
 var LS_KEY = 'harim-campaign-dashboard';
 var THEME_KEY = 'harim-review-theme';
 var BLOG_URL = 'https://blog.naver.com/serenaoh92';
@@ -809,6 +809,24 @@ var DEFAULT_CAMPAIGNS = [
   },
 
   /* ── 발표 대기 (신청중) ──────────────────── */
+  {
+    id: 'weu-20115', site: '위유체험단', type: '방문형', status: '발표대기',
+    title: '신홍러우 여의도점', code: '#20115',
+    published: '2026-12-18', applyDeadline: '2026-12-17',
+    visit: null, visitTime: '', deadline: '2027-01-08',
+    ratio: '113/2', reward: '(신메뉴) 시그니처 블랙 트러플 베이징덕 1마리+2차 요리+소고기 짬뽕 1개+음료 1개(총 230,000원 상당)',
+    address: '서울 영등포구 국제금융로 39 브라이튼 여의도 B1F 102호', manager: '',
+    memo: '12/12 14:12 위유체험단 신규 가입(Google) 후 신청 완료 · 신청 113/2명 (추첨)\n신청 12/4~12/17 · 발표 12/18 · 리뷰 기간 12/19~1/8\n체험 가능 평일 시간 상관 없음, 토요일 11~14시, 일요일 17~20시 예약 (공휴일 불가)\n방문 최소 2~3일 전 예약 필수 / 당일 예약 불가 / 4인 이상 방문 불가 / 매장 방문 시 체험권 선제시\n미션: 글자 수 1,300자 이상, 사진 13장 이상, 2초 이상 동영상 1개 필수, 공정위 배너 상단 삽입, 키워드 1개 이상 3회 언급(#여의도맛집 등)',
+    link: 'https://weu.kr/ko-kr/detailPage/20115?type=winner',
+    missions: [
+      M('키워드: #여의도맛집 · #여의도 중식당 · #북경오리 등'),
+      M('사진 13장 이상'),
+      M('본문 1,300자 이상'),
+      M('동영상 2초 이상 1개'),
+      M('지도 및 매장 위치 첨부'),
+      M('공정위 배너 필수 삽입')
+    ]
+  },
   {
     id: 'rn-1598831', site: '리뷰노트', type: '방문형', status: '발표대기',
     title: '홍익아트 영등포여의도구로지사', code: '#1598831',
