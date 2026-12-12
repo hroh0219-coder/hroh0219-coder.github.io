@@ -748,7 +748,7 @@
 'use strict';
 
 /* ════════════════ 기본 데이터 ════════════════ */
-var DATA_VERSION = 40;
+var DATA_VERSION = 41;
 var LS_KEY = 'harim-campaign-dashboard';
 var THEME_KEY = 'harim-review-theme';
 var BLOG_URL = 'https://blog.naver.com/serenaoh92';
@@ -809,6 +809,20 @@ var DEFAULT_CAMPAIGNS = [
   },
 
   /* ── 발표 대기 (신청중) ──────────────────── */
+  {
+    id: 'dv-1796717892', site: '데일리뷰', type: '방문형', status: '발표대기',
+    title: '은행골 여의도점', code: '#1796717892',
+    published: '2026-12-15', applyDeadline: '2026-12-14',
+    visit: null, visitTime: '', deadline: '2027-01-06',
+    ratio: '36/6', reward: '5만원 식사권',
+    address: '서울 영등포구 여의도', manager: '',
+    memo: '12/12 14:36 데일리뷰 신규 가입(harim0219) 및 블로그 등록 후 신청 완료 · 신청 36/6명\n신청 12/8~12/14 · 발표 12/15(화) · 리뷰 등록기간 12/16(수)~1/6(수)\n방문 조건: 월~금 11:30~20:00 · 리뷰어 포함 최대 2명',
+    link: 'https://dailyview.kr/review_campaign.php?cp_id=1796717892',
+    missions: [
+      M('키워드: #여의도맛집 · #여의도초밥 · #은행골여의도점'),
+      M('블로그 리뷰 작성 (유지기간 6개월)')
+    ]
+  },
   {
     id: 'weu-20115', site: '위유체험단', type: '방문형', status: '발표대기',
     title: '신홍러우 여의도점', code: '#20115',
