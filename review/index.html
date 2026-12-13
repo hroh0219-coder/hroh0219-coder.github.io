@@ -361,8 +361,45 @@
     display: -webkit-box; -webkit-line-clamp: 3; -webkit-box-orient: vertical; overflow: hidden;
     word-break: break-word;
   }
-  .cfoot { display: flex; align-items: center; gap: 8px; margin-top: 12px; min-height: 22px; }
-  .dots-prog { display: flex; gap: 3px; }
+  .cfoot { display: flex; align-items: center; gap: 8px; margin-top: 12px; min-height: 22px; flex-wrap: wrap; }
+  /* 리뷰 완료 체크 */
+  .rcheck {
+    position: relative;
+    display: inline-flex; align-items: center; gap: 7px;
+    background: var(--card-2); color: var(--text-2);
+    border: 1px solid var(--border);
+    border-radius: 999px;
+    padding: 5px 12px 5px 9px;
+    font-size: 11.5px; font-weight: 800; letter-spacing: -.1px;
+    line-height: 1;
+    cursor: pointer;
+    -webkit-user-select: none; user-select: none;
+    -webkit-tap-highlight-color: transparent;
+    transition: background .12s ease, border-color .12s ease, color .12s ease;
+  }
+  .rcheck:hover { border-color: var(--accent-line); }
+  .rcheck input {
+    position: absolute; left: 9px; top: 50%;
+    width: 16px; height: 16px; margin: 0;
+    opacity: 0; cursor: pointer;
+  }
+  .rcheck .rbox {
+    flex: 0 0 auto; position: relative;
+    width: 16px; height: 16px; border-radius: 5px;
+    border: 1.5px solid var(--border-strong); background: var(--card);
+    transition: background .12s ease, border-color .12s ease;
+  }
+  .rcheck input:checked + .rbox { background: var(--accent); border-color: var(--accent); }
+  .rcheck input:checked + .rbox::after {
+    content: ''; position: absolute; left: 4.5px; top: 1px;
+    width: 5px; height: 9px;
+    border: solid #fff; border-width: 0 2px 2px 0;
+    transform: rotate(45deg);
+  }
+  .rcheck input:focus-visible + .rbox { box-shadow: 0 0 0 3px var(--accent-line); }
+  .rcheck.on { background: var(--accent-soft); border-color: var(--accent-line); color: var(--accent-strong); }
+  @media (hover: none) { .rcheck { min-height: 32px; padding-top: 7px; padding-bottom: 7px; } }
+  .dots-prog { display: flex; gap: 3px; align-items: center; }
   .dots-prog span { width: 9px; height: 9px; border-radius: 50%; background: var(--border-strong); }
   .dots-prog span.on { background: var(--accent); }
   .prog-text { font-size: 12px; color: var(--muted); font-weight: 700; }
@@ -748,7 +785,7 @@
 'use strict';
 
 /* ════════════════ 기본 데이터 ════════════════ */
-var DATA_VERSION = 44;
+var DATA_VERSION = 45;
 var LS_KEY = 'harim-campaign-dashboard';
 var THEME_KEY = 'harim-review-theme';
 var BLOG_URL = 'https://blog.naver.com/serenaoh92';
@@ -1146,13 +1183,13 @@ var DEFAULT_CAMPAIGNS = [
     ]
   },
   {
-    id: 'pb-whattheburger', site: '포블로그', type: '방문형', status: '선정',
+    id: 'pb-whattheburger', site: '포블로그', type: '방문형', status: '완료',
     title: '왓더버거 여의도점', code: '12차',
     published: '2026-12-07', applyDeadline: '2026-12-07',
     visit: null, visitTime: '', deadline: '2026-12-20',
     ratio: '34/5', reward: '2만원 식사권 (런치 제외·포장 불가)',
     address: '서울 영등포구 국제금융로 86 1층 129호 (더현대서울·여의나루 인근)', manager: '010-4182-1148',
-    memo: '11/30 11:20 신청 → 12/7 선정 발표 · 신청 34명/모집 5명 (참여중 1건으로 이동 확인)\n체험·리뷰 12/8~12/20 · 하루 전 예약 필수 · 이용 13:00~17:00 / 20:00~21:00 (라스트오더 20:30)\n런치 메뉴 제외 · 포장 불가 · 예약 시 포블로그 닉네임(하리뭉)·전화번호로 예약\n매장에서 이용권 사용처리 필수(미사용 시 패널티) · 영업 10:30~21:00\n※ 담당자 번호 010-4182-1148은 포블로그 이용권 페이지의 `예약번호`(업체 연락처란은 비어 있음)',
+    memo: '11/30 11:20 신청 → 12/7 선정 발표 · 신청 34명/모집 5명 (참여중 1건으로 이동 확인)\n체험·리뷰 12/8~12/20 · 하루 전 예약 필수 · 이용 13:00~17:00 / 20:00~21:00 (라스트오더 20:30)\n런치 메뉴 제외 · 포장 불가 · 예약 시 포블로그 닉네임(하리뭉)·전화번호로 예약\n매장에서 이용권 사용처리 필수(미사용 시 패널티) · 영업 10:30~21:00\n※ 담당자 번호 010-4182-1148은 포블로그 이용권 페이지의 `예약번호`(업체 연락처란은 비어 있음)\n2026-12-13 사용자 후기 작성 완료 보고("왓더버거 체험단후기도 썼어") → 리뷰 완료로 체크',
     link: 'https://4blog.net/campaign/401274/',
     missions: [
       M('제목에 키워드 1개 (여의도맛집 · 국회의사당역맛집 · 여의도역맛집 · 여의도더현대맛집 · 더현대서울맛집)'),
@@ -1863,10 +1900,16 @@ function cardHTML(c) {
 
   var missions = c.missions || [];
   var done = missions.filter(function (m) { return m.done; }).length;
+  var reviewable = (c.status === '선정' || c.status === '완료');
   var foot = '';
-  var showDots = (c.status === '선정' || c.status === '완료') && missions.length > 0;
-  if (showDots || c.link || c.reviewUrl) {
+  var showDots = reviewable && missions.length > 0;
+  if (reviewable || c.link || c.reviewUrl) {
     foot = '<div class="cfoot">';
+    if (reviewable) {
+      foot += '<label class="rcheck' + (c.status === '완료' ? ' on' : '') + '" data-review="' + esc(c.id) + '" title="리뷰를 다 썼으면 체크하세요">' +
+        '<input type="checkbox"' + (c.status === '완료' ? ' checked' : '') + ' aria-label="리뷰 완료">' +
+        '<span class="rbox"></span><span>리뷰 완료</span></label>';
+    }
     if (showDots) {
       foot += '<div class="dots-prog">' + missions.map(function (m, i) {
         return '<span class="' + (m.done ? 'on' : '') + '" title="' + esc(m.label) + '"></span>';
@@ -1925,6 +1968,8 @@ function renderList() {
   });
   $$('.ccard', groupsEl).forEach(function (el) {
     el.addEventListener('click', function (ev) {
+      var rv = ev.target.closest('[data-review]');
+      if (rv) { ev.preventDefault(); ev.stopPropagation(); toggleReview(rv.getAttribute('data-review')); return; }
       var cp = ev.target.closest('[data-copy]');
       if (cp) { ev.stopPropagation(); copyText(cp.getAttribute('data-copy'), cp); return; }
       if (ev.target.closest('[data-link]')) return;
@@ -1932,10 +1977,25 @@ function renderList() {
     });
   });
 }
+/* 카드의 '리뷰 완료' 체크 → 상태 전환(완료 ↔ 선정) */
+function toggleReview(id) {
+  var c = state.campaigns.filter(function (x) { return x.id === id; })[0];
+  if (!c) return;
+  if (c.status === '완료') {
+    c.status = '선정';
+    save(); renderAll();
+    toast(c.title + ' · 선정(진행중)으로 되돌렸어요');
+  } else if (c.status === '선정') {
+    c.status = '완료';
+    save(); renderAll();
+    toast(c.title + ' · 리뷰 완료로 체크했어요');
+  }
+}
 function renderTabMeta() {
   var total = state.campaigns.length;
   var active = countByStatus('선정');
-  $('#tabMeta').textContent = '전체 ' + total + '건 · 진행중 ' + active + '건';
+  $('#tabMeta').textContent = '전체 ' + total + '건 · 진행중 ' + active +
+    '건 · 리뷰 완료 ' + countByStatus('완료') + '건';
 }
 
 /* ════════════════ 렌더: 캘린더 ════════════════ */
